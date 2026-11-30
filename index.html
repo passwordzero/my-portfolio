@@ -6,11 +6,11 @@
 <meta name="theme-color" content="#05070f">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
-<meta property="og:title" content="A'zamxon (Aza) Raxmatulloxonov">
+<meta property="og:title" content="My Portfolio - A'zamxon (Aza) Raxmatulloxonov">
 <meta property="og:description" content="Startup founder, cybersecurity engineering student at New Uzbekistan University and Python backend developer in Tashkent.">
 <meta property="og:image" content="photo.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<title>A'zamxon Raxmatulloxonov</title>
+<title>My Portfolio</title>
 <meta name="description" content="A'zamxon (Aza) Raxmatulloxonov — Founder & CEO of UniVibe, cybersecurity engineering student and Python backend developer in Tashkent.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -431,6 +431,61 @@ footer { padding-block: 56px 40px; color: var(--muted); font-family: var(--font-
 @media (max-width: 980px) { .themes { display: none; } .sec-head::before { font-size: 84px; top: -26px; } }
 @media (hover: none) { .cur-dot, .cur-ring { display: none; } }
 
+/* ---------- Auto color cycle: colors glide to the next theme every 5 seconds ---------- */
+@property --blue   { syntax: "<color>"; inherits: true; initial-value: #4f7cff; }
+@property --cyan   { syntax: "<color>"; inherits: true; initial-value: #3fd8f2; }
+@property --violet { syntax: "<color>"; inherits: true; initial-value: #a07bff; }
+@property --pink   { syntax: "<color>"; inherits: true; initial-value: #ff6fae; }
+@property --prog   { syntax: "<number>"; inherits: false; initial-value: 0; }
+:root { transition: --blue 1.6s ease, --cyan 1.6s ease, --violet 1.6s ease, --pink 1.6s ease; }
+.swatch { position: relative; }
+.swatch::after {
+  content: ""; position: absolute; inset: -5px; border-radius: 50%; pointer-events: none;
+  background: conic-gradient(var(--fg) calc(var(--prog) * 1turn), transparent 0);
+  -webkit-mask: radial-gradient(circle, transparent 58%, #000 60%); mask: radial-gradient(circle, transparent 58%, #000 60%);
+  opacity: 0;
+}
+.themes.playing .swatch[aria-pressed="true"]::after { opacity: .9; animation: fill 5s linear forwards; }
+@keyframes fill { from { --prog: 0; } to { --prog: 1; } }
+.play {
+  width: 22px; height: 22px; border-radius: 50%; border: 1px solid var(--line); background: transparent; color: var(--muted);
+  font: 700 9px var(--font-mono); cursor: pointer; display: grid; place-items: center; padding: 0; margin-left: 2px;
+}
+.play:hover { color: var(--fg); border-color: var(--cyan); }
+.theme-name { font-family: var(--font-mono); font-size: 11px; color: var(--muted); min-width: 46px; text-transform: lowercase; }
+
+/* ---------- Hero quick stats ---------- */
+.hero-stats { display: flex; flex-wrap: wrap; gap: 28px; margin-top: 34px; padding-top: 22px; border-top: 1px solid var(--line); max-width: 560px; }
+.hero-stats div { display: grid; gap: 2px; }
+.hero-stats b { font-family: var(--font-display); font-weight: 800; font-size: 26px; line-height: 1; color: var(--fg); font-variant-numeric: tabular-nums; }
+.hero-stats b i { font-style: normal; color: var(--cyan); }
+.hero-stats span { font-size: 13px; color: var(--muted); }
+
+/* ---------- Mobile menu ---------- */
+.menu-btn {
+  display: none; margin-left: 8px; width: 40px; height: 40px; border-radius: 12px; cursor: pointer;
+  border: 1px solid var(--line); background: rgba(255,255,255,.04); color: var(--fg); font: 700 18px var(--font-body);
+}
+.mobile-nav { display: none; }
+@media (max-width: 980px) {
+  .menu-btn { display: grid; place-items: center; }
+  .mobile-nav { display: grid; gap: 4px; padding: 10px max(16px, env(safe-area-inset-right, 0px)) 16px max(16px, env(safe-area-inset-left, 0px)); border-top: 1px solid var(--line); }
+  .mobile-nav[hidden] { display: none; }
+  .mobile-nav a { color: var(--fg); font-weight: 700; font-size: 18px; padding: 10px 4px; border-bottom: 1px solid var(--line); }
+  .mobile-nav .themes { display: flex; margin-top: 12px; align-self: start; }
+  .hero-stats { gap: 20px; }
+}
+
+/* ---------- Polish ---------- */
+.sec-head .note { position: relative; z-index: 1; }
+.sec-head::before { -webkit-text-stroke: 1px color-mix(in srgb, var(--cyan) 22%, transparent); }
+.panel { background: linear-gradient(180deg, rgba(255,255,255,.025), rgba(255,255,255,0) 40%), var(--panel); }
+.panel.colored { background: linear-gradient(160deg, color-mix(in srgb, var(--c) 26%, var(--panel)), var(--panel) 70%); }
+.logo-mark { transition: transform .6s cubic-bezier(.2,.7,.2,1); }
+.logo:hover .logo-mark { transform: rotate(360deg); }
+.marquee span i { color: var(--cyan); }
+footer { border-top: 1px solid var(--line); margin-top: 72px; }
+
 /* ---------- Responsive ---------- */
 @media (max-width: 980px) {
   .hero .shell { grid-template-columns: minmax(0, 1fr); gap: 36px; padding-block: 44px 40px; }
@@ -470,9 +525,11 @@ footer { padding-block: 56px 40px; color: var(--muted); font-family: var(--font-
     <nav class="nav" aria-label="Sections">
       <a href="#about">About</a><a href="#work">Work</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
     </nav>
-    <div class="themes" role="group" aria-label="Color theme"><button class="swatch" type="button" data-theme="cyber" aria-pressed="true" aria-label="Cyber theme" style="--a:#4f7cff;--b:#3fd8f2"></button><button class="swatch" type="button" data-theme="sunset" aria-pressed="false" aria-label="Sunset theme" style="--a:#ff7a45;--b:#ff4f8b"></button><button class="swatch" type="button" data-theme="matrix" aria-pressed="false" aria-label="Matrix theme" style="--a:#22c55e;--b:#5af0a0"></button><button class="swatch" type="button" data-theme="ice" aria-pressed="false" aria-label="Ice theme" style="--a:#60a5fa;--b:#a5f3fc"></button><button class="swatch" type="button" data-theme="royal" aria-pressed="false" aria-label="Royal theme" style="--a:#7c3aed;--b:#f472b6"></button></div>
+    <div class="themes" role="group" aria-label="Color theme"><button class="swatch" type="button" data-theme="cyber" aria-pressed="true" aria-label="Cyber theme" style="--a:#4f7cff;--b:#3fd8f2"></button><button class="swatch" type="button" data-theme="sunset" aria-pressed="false" aria-label="Sunset theme" style="--a:#ff7a45;--b:#ff4f8b"></button><button class="swatch" type="button" data-theme="matrix" aria-pressed="false" aria-label="Matrix theme" style="--a:#22c55e;--b:#5af0a0"></button><button class="swatch" type="button" data-theme="ice" aria-pressed="false" aria-label="Ice theme" style="--a:#60a5fa;--b:#a5f3fc"></button><button class="swatch" type="button" data-theme="royal" aria-pressed="false" aria-label="Royal theme" style="--a:#7c3aed;--b:#f472b6"></button><span class="theme-name"></span><button class="play" type="button" aria-label="Pause color changes"></button></div>
     <span class="clock" id="clock">Tashkent <b>--:--</b></span>
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mobileNav">&#9776;</button>
   </div>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Sections" hidden><a href="#about">About</a><a href="#work">Work</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a><div class="themes" role="group" aria-label="Color theme"><button class="swatch" type="button" data-theme="cyber" aria-pressed="true" aria-label="Cyber theme" style="--a:#4f7cff;--b:#3fd8f2"></button><button class="swatch" type="button" data-theme="sunset" aria-pressed="false" aria-label="Sunset theme" style="--a:#ff7a45;--b:#ff4f8b"></button><button class="swatch" type="button" data-theme="matrix" aria-pressed="false" aria-label="Matrix theme" style="--a:#22c55e;--b:#5af0a0"></button><button class="swatch" type="button" data-theme="ice" aria-pressed="false" aria-label="Ice theme" style="--a:#60a5fa;--b:#a5f3fc"></button><button class="swatch" type="button" data-theme="royal" aria-pressed="false" aria-label="Royal theme" style="--a:#7c3aed;--b:#f472b6"></button><span class="theme-name"></span><button class="play" type="button" aria-label="Pause color changes"></button></div></nav>
   <div class="progress" id="progress"></div>
 </header>
 
@@ -490,6 +547,7 @@ footer { padding-block: 56px 40px; color: var(--muted); font-family: var(--font-
         <a class="btn" href="Azamxon_Raxmatulloxonov_Resume.pdf" download>Download CV (PDF)</a>
         <span class="pill">Open to internships</span>
       </div>
+      <div class="hero-stats"><div><b>2</b><span>products launched</span></div><div><b>13</b><span>mock exams built</span></div><div><b>~20<i>k</i></b><span>lines of code</span></div><div><b>'30</b><span>NewUU class</span></div></div>
     </div>
 
     <div class="portrait-wrap">
@@ -830,7 +888,7 @@ footer { padding-block: 56px 40px; color: var(--muted); font-family: var(--font-
       }
       el.innerHTML = out;
       frame++;
-      if (frame <= total + 6) requestAnimationFrame(function () { setTimeout(step, 28); });
+      if (frame <= total + 6) setTimeout(step, 30);
       else el.textContent = final;
     }, delay);
   }
@@ -905,6 +963,53 @@ footer { padding-block: 56px 40px; color: var(--muted); font-family: var(--font-
         p.style.setProperty('--ty', (x * 6).toFixed(2) + 'deg'); p.style.setProperty('--tx', (-y * 6).toFixed(2) + 'deg');
       });
     });
+  }
+})();
+
+/* ---------- Auto color cycle every 5 seconds + mobile menu ---------- */
+(function () {
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var groups = document.querySelectorAll('.themes');
+  var order = ['cyber', 'sunset', 'matrix', 'ice', 'royal'];
+  var playing = !reduce, timer = null;
+  function current() { var s = document.querySelector('.topbar .swatch[aria-pressed="true"]'); return s ? s.getAttribute('data-theme') : 'cyber'; }
+  function setName() { document.querySelectorAll('.theme-name').forEach(function (n) { n.textContent = current(); }); }
+  function restartRing() {
+    groups.forEach(function (g) { g.classList.remove('playing'); void g.offsetWidth; if (playing) g.classList.add('playing'); });
+  }
+  function sync(name) {
+    // keep every swatch group (top bar + mobile menu) showing the same choice
+    document.querySelectorAll('.swatch').forEach(function (s) { s.setAttribute('aria-pressed', s.getAttribute('data-theme') === name ? 'true' : 'false'); });
+    setName(); restartRing();
+  }
+  function go(name) {
+    var btn = document.querySelector('.topbar .swatch[data-theme="' + name + '"]');
+    if (btn) btn.click(); // the theme engine listens for this click
+    sync(name);
+  }
+  function next() { go(order[(order.indexOf(current()) + 1) % order.length]); }
+  function schedule() { clearInterval(timer); if (playing) timer = setInterval(next, 5000); restartRing(); }
+  document.querySelectorAll('.mobile-nav .swatch').forEach(function (s) {
+    s.addEventListener('click', function () { go(s.getAttribute('data-theme')); schedule(); });
+  });
+  document.querySelectorAll('.topbar .themes .swatch').forEach(function (s) {
+    s.addEventListener('click', function (e) { if (e.isTrusted) { sync(s.getAttribute('data-theme')); schedule(); } });
+  });
+  document.querySelectorAll('.play').forEach(function (b) {
+    b.addEventListener('click', function () {
+      playing = !playing;
+      document.querySelectorAll('.play').forEach(function (x) { x.textContent = playing ? '❚❚' : '▶'; x.setAttribute('aria-label', playing ? 'Pause color changes' : 'Play color changes'); });
+      schedule();
+    });
+    b.textContent = playing ? '❚❚' : '▶';
+  });
+  setName(); schedule();
+
+  /* Mobile menu */
+  var mb = document.getElementById('menuBtn'), mn = document.getElementById('mobileNav');
+  if (mb && mn) {
+    mb.addEventListener('click', function () { var open = mn.hidden; mn.hidden = !open; mb.setAttribute('aria-expanded', open ? 'true' : 'false'); mb.textContent = open ? '✕' : '☰'; });
+    mn.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { mn.hidden = true; mb.setAttribute('aria-expanded', 'false'); mb.textContent = '☰'; }); });
   }
 })();
 </script>
