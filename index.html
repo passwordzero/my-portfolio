@@ -1,0 +1,726 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#05070f">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="A'zamxon (Aza) Raxmatulloxonov">
+<meta property="og:description" content="Startup founder, cybersecurity engineering student at New Uzbekistan University and Python backend developer in Tashkent.">
+<meta property="og:image" content="photo.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<title>A'zamxon Raxmatulloxonov</title>
+<meta name="description" content="A'zamxon (Aza) Raxmatulloxonov — Founder & CEO of UniVibe, cybersecurity engineering student and Python backend developer in Tashkent.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: night-shift security console — dotted grid floor, cursor spotlight, glowing bento panels,
+   a 3D portrait wrapped in a spinning 360° ring. Deliberately single dark theme. */
+:root {
+  --bg: #05070f;
+  --panel: #0a0f1e;
+  --panel-2: #0e1530;
+  --line: rgba(130, 155, 255, .14);
+  --fg: #eef2ff;
+  --muted: #8f9bbd;
+  --blue: #4f7cff;
+  --cyan: #3fd8f2;
+  --violet: #a07bff;
+  --green: #45e0a0;
+  --amber: #ffb547;
+  --pink: #ff6fae;
+  --font-display: "Unbounded", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Manrope", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  overflow-x: hidden;
+  --mx: 50vw; --my: 30vh;
+}
+/* dotted grid floor + cursor spotlight, fixed behind everything */
+body::before {
+  content: ""; position: fixed; inset: 0; z-index: -2; pointer-events: none;
+  background-image: radial-gradient(rgba(140, 160, 255, .16) 1px, transparent 1.4px);
+  background-size: 26px 26px;
+  -webkit-mask-image: radial-gradient(70% 60% at 50% 30%, #000 0%, rgba(0,0,0,.35) 100%);
+          mask-image: radial-gradient(70% 60% at 50% 30%, #000 0%, rgba(0,0,0,.35) 100%);
+}
+body::after {
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(520px circle at var(--mx) var(--my), rgba(79, 124, 255, .13), transparent 60%);
+}
+a { color: var(--cyan); text-decoration: none; }
+a:hover { text-decoration: underline; }
+:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; border-radius: 6px; }
+::selection { background: var(--blue); color: #fff; }
+
+.shell {
+  max-width: 1160px; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+
+/* ---------- Top bar ---------- */
+.topbar {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20;
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  background: rgba(5, 7, 15, .72);
+  border-bottom: 1px solid var(--line);
+}
+.topbar .shell { display: flex; align-items: center; gap: 20px; height: 60px; }
+.logo {
+  font-family: var(--font-display); font-weight: 800; font-size: 15px; letter-spacing: .02em;
+  display: inline-flex; align-items: center; gap: 10px; color: var(--fg);
+}
+.logo-mark {
+  width: 30px; height: 30px; display: grid; place-items: center;
+  clip-path: polygon(25% 3%, 75% 3%, 100% 50%, 75% 97%, 25% 97%, 0 50%);
+  background: linear-gradient(135deg, var(--blue), var(--violet)); font-size: 11px;
+}
+.nav { display: flex; gap: 4px; margin-left: auto; }
+.nav a {
+  color: var(--muted); font-size: 14px; font-weight: 600; padding: 6px 12px; border-radius: 999px;
+  transition: color .2s, background-color .2s;
+}
+.nav a:hover { color: var(--fg); background: rgba(255,255,255,.06); text-decoration: none; }
+.clock { font-family: var(--font-mono); font-size: 12px; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.clock b { color: var(--green); font-weight: 500; }
+
+/* ---------- Hero ---------- */
+.hero { position: relative; overflow: hidden; }
+.hero .shell {
+  display: grid; grid-template-columns: minmax(0, 1fr) 360px;
+  gap: 48px; align-items: center; padding-block: 72px 56px;
+}
+.orb {
+  position: absolute; z-index: -1; width: 720px; height: 720px; right: -160px; top: -180px;
+  border-radius: 50%; filter: blur(70px); opacity: .55;
+  background: conic-gradient(from 0deg, var(--blue), var(--violet), var(--cyan), var(--blue));
+  animation: turn 18s linear infinite;
+}
+@keyframes turn { to { transform: rotate(360deg); } }
+.prompt { font-family: var(--font-mono); font-size: 14px; color: var(--muted); margin: 0 0 18px; min-height: 1.6em; }
+.prompt .p { color: var(--green); }
+.prompt .typed { color: var(--fg); }
+.caret { display: inline-block; width: 8px; height: 1.05em; background: var(--cyan); vertical-align: -2px; margin-left: 2px; animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+.hero h1 {
+  font-family: var(--font-display); font-weight: 800;
+  font-size: clamp(28px, 4.6vw, 64px); line-height: 1; letter-spacing: -0.035em;
+  margin: 0 0 22px; text-wrap: balance;
+}
+.hero h1 .l2 {
+  display: block;
+  background: linear-gradient(90deg, var(--fg) 0%, var(--cyan) 30%, var(--violet) 55%, var(--fg) 80%);
+  background-size: 250% 100%;
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  animation: sheen 7s ease-in-out infinite;
+}
+@keyframes sheen { 0%, 100% { background-position: 100% 0; } 50% { background-position: 0 0; } }
+.place { font-family: var(--font-mono); font-size: 12.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--cyan); margin: 0 0 10px; }
+.lede { color: var(--muted); font-size: 18px; margin: 0; max-width: 46ch; }
+.lede b { color: var(--fg); font-weight: 600; }
+.cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; align-items: center; }
+.btn {
+  font: 700 15px var(--font-body); border-radius: 999px; padding: 12px 22px; cursor: pointer;
+  border: 1px solid var(--line); color: var(--fg); background: rgba(255,255,255,.04);
+  transition: transform .2s, background-color .2s, border-color .2s, box-shadow .2s;
+  display: inline-flex; align-items: center; gap: 8px;
+}
+.btn:hover { transform: translateY(-2px); border-color: var(--cyan); text-decoration: none; }
+.btn.primary { background: linear-gradient(135deg, var(--blue), var(--violet)); border-color: transparent; box-shadow: 0 12px 30px -12px var(--blue); }
+.btn.primary:hover { box-shadow: 0 16px 40px -10px var(--violet); }
+.pill {
+  display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: 12px; color: var(--green);
+  border: 1px solid rgba(69, 224, 160, .3); border-radius: 999px; padding: 6px 12px; background: rgba(69,224,160,.06);
+}
+.pill::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 0 rgba(69,224,160,.6); animation: ping 2s infinite; }
+@keyframes ping { 70% { box-shadow: 0 0 0 10px rgba(69,224,160,0); } 100% { box-shadow: 0 0 0 0 rgba(69,224,160,0); } }
+
+/* 3D portrait with spinning 360° ring */
+.portrait-wrap { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+.ring {
+  position: relative; padding: 3px; border-radius: 28px;
+  width: 360px; max-width: 100%;
+}
+.ring::before {
+  content: ""; position: absolute; inset: -2px; border-radius: 30px; z-index: 0;
+  background: conic-gradient(from var(--ang, 0deg), var(--blue), var(--cyan), var(--violet), var(--pink), var(--blue));
+  animation: ring 6s linear infinite;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude; padding: 2px;
+}
+@property --ang { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+@keyframes ring { to { --ang: 360deg; } }
+.portrait {
+  position: relative; z-index: 1; display: block; width: 100%; height: 450px;
+  perspective: 1100px; cursor: pointer; border: 0; padding: 0; background: none; border-radius: 26px;
+  -webkit-tap-highlight-color: transparent;
+}
+.card3d {
+  display: block; position: relative; width: 100%; height: 100%;
+  transform-style: preserve-3d;
+  transform: rotateX(var(--rx, 0deg)) rotateY(calc(var(--ry, 0deg) + var(--spin, 0deg)));
+  transition: transform .25s ease-out;
+}
+.card3d.spinning { transition: transform 1.2s cubic-bezier(.2,.7,.2,1); }
+.face {
+  display: block; position: absolute; inset: 0; border-radius: 26px; overflow: hidden;
+  backface-visibility: hidden; -webkit-backface-visibility: hidden;
+  box-shadow: 0 40px 80px -30px rgba(0,0,0,.9);
+}
+.face.front { background: url("photo.jpg") center top / cover no-repeat, #0b1224; }
+.face.front::after {
+  content: ""; position: absolute; inset: 0;
+  background: radial-gradient(circle at var(--sx, 50%) var(--sy, 30%), rgba(255,255,255,.25), rgba(255,255,255,0) 45%);
+  mix-blend-mode: overlay;
+}
+.face.back {
+  transform: rotateY(180deg);
+  background:
+    radial-gradient(120% 80% at 100% 0%, rgba(160,123,255,.5), transparent 60%),
+    linear-gradient(160deg, #13235a, #070c1a 75%);
+  padding: 30px; text-align: left; color: var(--fg);
+}
+.face.back .small { display: block; font-family: var(--font-mono); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--cyan); }
+.face.back .big { display: block; font-family: var(--font-display); font-weight: 800; font-size: 46px; line-height: 1; margin-top: 8px; }
+.face.back .desc { display: block; margin-top: 10px; color: var(--muted); font-size: 14px; }
+.face.back .backlist { position: absolute; left: 30px; right: 30px; bottom: 30px; display: grid; gap: 8px; font-family: var(--font-mono); font-size: 12.5px; color: var(--fg); }
+.face.back .backlist span::before { content: "▸ "; color: var(--cyan); }
+.hint { font-family: var(--font-mono); font-size: 11.5px; color: var(--muted); }
+.badge-float {
+  position: absolute; z-index: 2; font-family: var(--font-mono); font-size: 12px; padding: 7px 12px; border-radius: 10px;
+  background: rgba(10, 15, 30, .85); border: 1px solid var(--line); backdrop-filter: blur(8px); white-space: nowrap;
+  animation: bob 5s ease-in-out infinite;
+}
+.badge-float b { color: var(--cyan); font-weight: 500; }
+.badge-float.one { left: -36px; top: 46px; }
+.badge-float.two { right: -30px; bottom: 70px; animation-delay: -2.5s; }
+@keyframes bob { 50% { transform: translateY(-8px); } }
+
+/* ---------- Marquee ---------- */
+.marquee { border-block: 1px solid var(--line); overflow: hidden; background: rgba(10,15,30,.6); }
+.marquee-track { display: flex; gap: 40px; width: max-content; padding-block: 14px; animation: slide 32s linear infinite; }
+.marquee span { font-family: var(--font-display); font-weight: 500; font-size: 15px; color: var(--muted); white-space: nowrap; }
+.marquee span i { font-style: normal; color: var(--blue); margin-right: 40px; }
+@keyframes slide { to { transform: translateX(-50%); } }
+
+/* ---------- Sections ---------- */
+section { padding-block: 72px 8px; scroll-margin-top: 70px; }
+.sec-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 26px; flex-wrap: wrap; }
+.sec-num { font-family: var(--font-mono); font-size: 13px; color: var(--cyan); }
+.sec-head h2 { font-family: var(--font-display); font-weight: 700; font-size: clamp(26px, 3.4vw, 38px); margin: 0; letter-spacing: -0.02em; }
+.sec-head .note { font-family: var(--font-mono); font-size: 12px; color: var(--muted); margin-left: auto; }
+
+/* Glow panels: spotlight follows the cursor; a click cycles the panel's color */
+.panel {
+  --c: var(--blue);
+  position: relative; background: var(--panel); border: 1px solid var(--line); border-radius: 20px; padding: 24px;
+  overflow: hidden; isolation: isolate; min-width: 0;
+  transition: border-color .25s, transform .25s, box-shadow .25s;
+}
+.panel::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(380px circle at var(--x, -200px) var(--y, -200px), color-mix(in srgb, var(--c) 22%, transparent), transparent 55%);
+}
+.panel:hover { border-color: color-mix(in srgb, var(--c) 55%, transparent); transform: translateY(-3px); box-shadow: 0 24px 50px -30px var(--c); }
+.panel.clickable { cursor: pointer; }
+.panel.colored {
+  border-color: var(--c);
+  background: linear-gradient(160deg, color-mix(in srgb, var(--c) 26%, var(--panel)), var(--panel) 70%);
+}
+.panel.colored .accent-text { color: var(--c); }
+.panel:active { transform: scale(.985); }
+.panel.pop { animation: pop .35s ease; }
+@keyframes pop { 40% { transform: scale(1.025); } }
+
+.label { font-family: var(--font-mono); font-size: 11.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin: 0 0 10px; }
+
+/* About bento */
+.bento { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.bento .about { grid-column: span 2; grid-row: span 2; display: flex; flex-direction: column; justify-content: space-between; gap: 18px; }
+.about p { margin: 0; font-size: 18px; line-height: 1.7; }
+.about .hi { font-family: var(--font-display); font-weight: 700; font-size: 28px; line-height: 1.15; margin: 0; }
+.about .hi .accent-text { color: var(--cyan); transition: color .25s; }
+.fact .v { font-family: var(--font-display); font-weight: 700; font-size: 30px; line-height: 1.1; transition: color .25s; }
+.fact .s { color: var(--muted); font-size: 14px; margin-top: 4px; }
+
+/* Timeline */
+.timeline { position: relative; display: grid; gap: 16px; padding-left: 34px; }
+.timeline::before { content: ""; position: absolute; left: 10px; top: 8px; bottom: 8px; width: 2px; background: linear-gradient(var(--cyan), var(--violet), transparent); }
+.tl-item { position: relative; }
+.tl-item::before {
+  content: ""; position: absolute; left: -31px; top: 30px; width: 16px; height: 16px; border-radius: 50%;
+  background: var(--bg); border: 3px solid var(--c, var(--cyan)); box-shadow: 0 0 16px var(--c, var(--cyan));
+}
+.tl-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 16px; align-items: baseline; }
+.tl-item h3 { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: 20px; transition: color .25s; }
+.tl-item .org { color: var(--muted); margin: 2px 0 10px; }
+.when { font-family: var(--font-mono); font-size: 12.5px; color: var(--cyan); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.panel ul { margin: 0; padding-left: 18px; display: grid; gap: 6px; }
+.panel li::marker { color: var(--c); }
+.tag-now { font-family: var(--font-mono); font-size: 11px; color: var(--bg); background: var(--green); border-radius: 6px; padding: 2px 7px; margin-left: 8px; vertical-align: 3px; }
+
+/* Projects */
+.projects { display: grid; gap: 16px; }
+.proj-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 16px; align-items: flex-start; margin-bottom: 12px; }
+.proj-head h3 { margin: 0; font-family: var(--font-display); font-weight: 800; font-size: clamp(28px, 4vw, 44px); letter-spacing: -0.02em; transition: color .25s; }
+.proj-kicker { font-family: var(--font-mono); font-size: 12px; color: var(--muted); }
+.proj-desc { margin: 0 0 20px; color: var(--muted); font-size: 17px; max-width: 62ch; }
+.features { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
+.feature {
+  --c: var(--blue);
+  border: 1px solid var(--line); border-radius: 14px; padding: 16px; background: rgba(255,255,255,.02);
+  cursor: pointer; transition: background-color .25s, border-color .25s, transform .2s; min-width: 0;
+}
+.feature:hover { border-color: var(--c); transform: translateY(-2px); }
+.feature.colored { background: color-mix(in srgb, var(--c) 22%, transparent); border-color: var(--c); }
+.feature .ico { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; margin-bottom: 10px; background: color-mix(in srgb, var(--c) 20%, transparent); color: var(--c); }
+.feature .ico svg { width: 18px; height: 18px; }
+.feature b { display: block; font-size: 15px; margin-bottom: 2px; }
+.feature span { color: var(--muted); font-size: 13.5px; line-height: 1.5; }
+.links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+.links a { font-family: var(--font-mono); font-size: 13px; padding: 7px 12px; border: 1px solid var(--line); border-radius: 999px; color: var(--fg); transition: border-color .2s, background-color .2s; }
+.links a:hover { border-color: var(--cyan); background: rgba(63,216,242,.08); text-decoration: none; }
+
+.stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 4px 0 20px; }
+.stat {
+  --c: var(--cyan);
+  border: 1px solid var(--line); border-radius: 14px; padding: 16px; cursor: pointer;
+  transition: background-color .25s, border-color .25s;
+}
+.stat.colored { background: color-mix(in srgb, var(--c) 20%, transparent); border-color: var(--c); }
+.stat b { display: block; font-family: var(--font-display); font-weight: 800; font-size: 36px; line-height: 1; color: var(--c); font-variant-numeric: tabular-nums; }
+.stat span { color: var(--muted); font-size: 13.5px; }
+.tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; list-style: none; padding: 0 !important; }
+.tags li { font-family: var(--font-mono); font-size: 12px; padding: 4px 10px; border-radius: 8px; border: 1px solid var(--line); color: var(--muted); }
+
+/* Skills + education + languages */
+.grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; }
+.chip {
+  --c: var(--blue);
+  font-size: 14px; font-weight: 600; padding: 7px 13px; border-radius: 10px; cursor: pointer;
+  border: 1px solid var(--line); background: rgba(255,255,255,.03);
+  transition: background-color .2s, border-color .2s, color .2s, transform .2s;
+}
+.chip:hover { border-color: var(--c); transform: translateY(-2px); }
+.chip.colored { background: var(--c); border-color: var(--c); color: #060912; }
+.big-skill { font-family: var(--font-display); font-weight: 800; font-size: 40px; line-height: 1.05; margin: 0 0 6px; }
+.big-skill .accent-text { color: var(--cyan); transition: color .25s; }
+.langs { display: grid; gap: 14px; margin: 0; }
+.langs div { display: grid; gap: 6px; }
+.langs dt { display: flex; justify-content: space-between; font-weight: 700; }
+.langs dt span { font-family: var(--font-mono); font-weight: 400; font-size: 12.5px; color: var(--muted); }
+.langs dd { margin: 0; height: 6px; border-radius: 6px; background: rgba(255,255,255,.07); overflow: hidden; }
+.langs dd i { display: block; height: 100%; border-radius: 6px; background: linear-gradient(90deg, var(--blue), var(--cyan)); }
+
+/* Contact */
+.contact { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 16px; }
+.contact .big { font-family: var(--font-display); font-weight: 800; font-size: clamp(30px, 4.6vw, 54px); line-height: 1.02; letter-spacing: -0.03em; margin: 0 0 14px; }
+.contact .big .accent-text { color: var(--cyan); transition: color .25s; }
+.contact p { color: var(--muted); margin: 0 0 22px; max-width: 44ch; }
+.rows { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.rows li {
+  display: grid; grid-template-columns: 86px minmax(0, 1fr) auto; gap: 10px; align-items: center;
+  padding: 12px 10px; border-radius: 12px; transition: background-color .2s;
+}
+.rows li:hover { background: rgba(255,255,255,.04); }
+.rows .k { font-family: var(--font-mono); font-size: 12px; color: var(--muted); }
+.rows .v { overflow-wrap: anywhere; font-weight: 600; }
+.copy {
+  font: 500 11.5px var(--font-mono); color: var(--muted); background: transparent; cursor: pointer;
+  border: 1px solid var(--line); border-radius: 8px; padding: 4px 9px; transition: color .2s, border-color .2s;
+}
+.copy:hover { color: var(--cyan); border-color: var(--cyan); }
+
+footer { padding-block: 56px 40px; color: var(--muted); font-family: var(--font-mono); font-size: 12px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+
+.toast {
+  position: fixed; left: 50%; transform: translateX(-50%); z-index: 50;
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 20px);
+  background: var(--fg); color: var(--bg); font-weight: 600; font-size: 13px; padding: 9px 16px; border-radius: 10px;
+}
+
+/* Scroll progress + back to top */
+.progress { position: absolute; left: 0; bottom: -1px; height: 2px; width: 100%; transform-origin: 0 50%; transform: scaleX(var(--p, 0)); background: linear-gradient(90deg, var(--cyan), var(--violet), var(--pink)); }
+.to-top {
+  position: fixed; z-index: 30; width: 46px; height: 46px; border-radius: 14px; cursor: pointer;
+  right: calc(env(safe-area-inset-right, 0px) + 20px); bottom: calc(env(safe-area-inset-bottom, 0px) + 20px);
+  background: rgba(10,15,30,.85); color: var(--fg); border: 1px solid var(--line); backdrop-filter: blur(8px);
+  font: 700 18px var(--font-body); transition: border-color .2s, transform .2s;
+}
+.to-top:hover { border-color: var(--cyan); transform: translateY(-3px); }
+/* Sections slide up slightly as they enter (they are fully visible at rest) */
+.rise { transition: transform .7s cubic-bezier(.2,.7,.2,1), border-color .25s, box-shadow .25s, background-color .25s; }
+.rise.below { transform: translateY(24px); }
+/* ---------- Responsive ---------- */
+@media (max-width: 980px) {
+  .hero .shell { grid-template-columns: minmax(0, 1fr); gap: 36px; padding-block: 44px 40px; }
+  .hero h1 { font-size: clamp(28px, 7.4vw, 64px); }
+  .portrait-wrap { order: -1; }
+  .features { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid3 { grid-template-columns: minmax(0, 1fr); }
+  .contact { grid-template-columns: minmax(0, 1fr); }
+  .nav { display: none; }
+  .clock { margin-left: auto; }
+}
+@media (max-width: 560px) {
+  .ring { width: 290px; }
+  .portrait { height: 362px; }
+  .badge-float.one { left: -10px; top: 20px; }
+  .badge-float.two { right: -8px; bottom: 40px; }
+  .bento .about { grid-column: span 2; }
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .features { grid-template-columns: minmax(0, 1fr); }
+  .panel { padding: 20px; }
+  .rows li { grid-template-columns: 70px minmax(0, 1fr) auto; }
+  section { padding-block: 56px 4px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  html { scroll-behavior: auto; }
+}
+</style>
+
+</head>
+<body>
+<header class="topbar">
+  <div class="shell">
+    <a class="logo" href="#top"><span class="logo-mark">AR</span>Aza</a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#about">About</a><a href="#work">Work</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
+    </nav>
+    <span class="clock" id="clock">Tashkent <b>--:--</b></span>
+  </div>
+  <div class="progress" id="progress"></div>
+</header>
+
+<div class="hero" id="top">
+  <div class="orb" aria-hidden="true"></div>
+  <div class="shell">
+    <div>
+      <p class="place">Tashkent, Uzbekistan</p>
+      <p class="prompt"><span class="p">aza@univibe:~$</span> <span class="typed" id="typed">whoami</span><span class="caret" aria-hidden="true"></span></p>
+      <h1>A'zamxon <span class="l2">Raxmatulloxonov</span></h1>
+      <p class="lede"><b>Founder &amp; CEO of UniVibe.</b> Cybersecurity engineering student at New Uzbekistan University and Python backend developer who ships real products.</p>
+      <div class="cta-row">
+        <a class="btn primary" href="#contact">Contact me →</a>
+        <a class="btn" href="#projects">See projects</a>
+        <a class="btn" href="Azamxon_Raxmatulloxonov_Resume.pdf" download>Download CV (PDF)</a>
+        <span class="pill">Open to internships</span>
+      </div>
+    </div>
+
+    <div class="portrait-wrap">
+      <div class="ring">
+        <span class="badge-float one"><b>NewUU</b> · '30</span>
+        <span class="badge-float two"><b>Startup</b> founder</span>
+        <button class="portrait" id="portrait" type="button" aria-label="Spin the photo 360 degrees">
+          <span class="card3d" id="card3d">
+            <span class="face front" role="img" aria-label="Photo of A'zamxon Raxmatulloxonov"></span>
+            <span class="face back">
+              <span class="small">Founder &amp; CEO</span>
+              <span class="big">UniVibe</span>
+              <span class="desc">Aza · Cybersecurity engineering · New Uzbekistan University</span>
+              <span class="backlist"><span>univibe.uz</span><span>BYTE Academy</span><span>iDeal · Uz Combinator</span></span>
+            </span>
+          </span>
+        </button>
+      </div>
+      <span class="hint">Move the mouse · click the photo to spin 360°</span>
+    </div>
+  </div>
+</div>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span><i>◆</i>Python</span><span><i>◆</i>C++</span><span><i>◆</i>Telegram bots</span><span><i>◆</i>Cybersecurity</span><span><i>◆</i>Linux servers</span><span><i>◆</i>UniVibe</span><span><i>◆</i>BYTE Academy</span><span><i>◆</i>HMAC · scrypt</span><span><i>◆</i>Gemini AI</span><span><i>◆</i>Oracle Cloud</span>
+    <span><i>◆</i>Python</span><span><i>◆</i>C++</span><span><i>◆</i>Telegram bots</span><span><i>◆</i>Cybersecurity</span><span><i>◆</i>Linux servers</span><span><i>◆</i>UniVibe</span><span><i>◆</i>BYTE Academy</span><span><i>◆</i>HMAC · scrypt</span><span><i>◆</i>Gemini AI</span><span><i>◆</i>Oracle Cloud</span>
+  </div>
+</div>
+
+<main class="shell">
+  <section id="about" aria-labelledby="h-about">
+    <div class="sec-head"><span class="sec-num">01</span><h2 id="h-about">About me</h2><span class="note">click any card to change its color</span></div>
+    <div class="bento">
+      <div class="panel clickable about">
+        <p class="hi">Hi, I'm <span class="accent-text">Aza.</span></p>
+        <p>I'm A'zamxon, 18, born in Kasansay, Namangan, and a freshman in cybersecurity engineering at New Uzbekistan University. I run UniVibe as CEO, work as an IT operations intern at iDeal (Uz Combinator), and built BYTE Academy, a Telegram bot and Mini App with 13 mock exams, 30 coding courses and an AI tutor.</p>
+      </div>
+      <div class="panel clickable fact"><p class="label">Age</p><div class="v accent-text">18</div><div class="s">years old</div></div>
+      <div class="panel clickable fact"><p class="label">From</p><div class="v accent-text">Kasansay</div><div class="s">Namangan, Uzbekistan</div></div>
+      <div class="panel clickable fact"><p class="label">Study</p><div class="v accent-text">NewUU</div><div class="s">Cybersecurity engineering · freshman</div></div>
+      <div class="panel clickable fact"><p class="label">English</p><div class="v accent-text">IELTS 6.5</div><div class="s">2026 · Uzbek native</div></div>
+    </div>
+  </section>
+
+  <section id="work" aria-labelledby="h-work">
+    <div class="sec-head"><span class="sec-num">02</span><h2 id="h-work">Experience</h2></div>
+    <div class="timeline">
+      <article class="panel clickable tl-item" style="--c: var(--green)">
+        <div class="tl-top"><h3 class="accent-text">Founder &amp; CEO <span class="tag-now">NOW</span></h3><span class="when">Present</span></div>
+        <p class="org">UniVibe · <a href="https://univibe.uz/" target="_blank" rel="noopener">univibe.uz</a></p>
+        <ul><li>Lead UniVibe, a platform that connects students, universities, events, clubs and campus services in one place.</li></ul>
+      </article>
+      <article class="panel clickable tl-item">
+        <div class="tl-top"><h3 class="accent-text">IT Operations Intern</h3><span class="when">Oct 2026 – now</span></div>
+        <p class="org">iDeal (Uz Combinator) · Tashkent</p>
+        <ul>
+          <li>Test and debug the startup's product with the development team, report issues clearly and follow them through to a fix.</li>
+          <li>Work to startup deadlines alongside full-time university study.</li>
+        </ul>
+      </article>
+      <article class="panel clickable tl-item" style="--c: var(--violet)">
+        <div class="tl-top"><h3 class="accent-text">Shop Assistant</h3><span class="when">May 2024 – Aug 2026</span></div>
+        <p class="org">Mini Market · Namangan</p>
+        <ul><li>Ran the shop alone on regular shifts with full responsibility for payments, stock and customers; balanced the till daily.</li></ul>
+      </article>
+    </div>
+  </section>
+
+  <section id="projects" aria-labelledby="h-proj">
+    <div class="sec-head"><span class="sec-num">03</span><h2 id="h-proj">Projects</h2><span class="note">click the features and numbers</span></div>
+    <div class="projects">
+      <article class="panel" style="--c: var(--violet)">
+        <div class="proj-head">
+          <div><p class="label">Founder &amp; CEO · startup</p><h3>UniVibe</h3></div>
+          <span class="proj-kicker">a digital layer for university life</span>
+        </div>
+        <p class="proj-desc">One connected place where students discover, take part, connect and engage, instead of a different platform for every campus activity.</p>
+        <ul class="features">
+          <li class="feature" style="--c: var(--blue)"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div><b>Events &amp; activities</b><span>Discover and join university events.</span></li>
+          <li class="feature" style="--c: var(--cyan)"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/></svg></div><b>QR attendance</b><span>Fast event check-in with QR codes.</span></li>
+          <li class="feature" style="--c: var(--amber)"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v8M9.5 10.5c0-1 1-1.5 2.5-1.5s2.5.6 2.5 1.6c0 2.4-5 1-5 3.4 0 1 1 1.5 2.5 1.5s2.5-.5 2.5-1.5"/></svg></div><b>Rewards &amp; coins</b><span>Earn points for taking part and spend them.</span></li>
+          <li class="feature" style="--c: var(--pink)"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="10" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15 20c0-2 1-4 3-4s3 1.5 3 4"/></svg></div><b>Clubs &amp; communities</b><span>Find and join student clubs.</span></li>
+          <li class="feature" style="--c: var(--green)"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4zM7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3"/></svg></div><b>Rankings</b><span>Participation-based rankings.</span></li>
+          <li class="feature" style="--c: var(--blue)"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16l-1.5 9h-13zM9 7a3 3 0 0 1 6 0M8 20h.01M16 20h.01"/></svg></div><b>Campus marketplace</b><span>Campus products and services.</span></li>
+          <li class="feature" style="--c: var(--cyan)"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div><b>University analytics</b><span>How students participate and engage.</span></li>
+          <li class="feature" style="--c: var(--violet)"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg></div><b>One student app</b><span>Campus life brought together.</span></li>
+        </ul>
+        <div class="links">
+          <a href="https://univibe.uz/" target="_blank" rel="noopener">univibe.uz ↗</a>
+          <a href="https://t.me/univibe" target="_blank" rel="noopener">t.me/univibe ↗</a>
+          <a href="https://t.me/univibeuzbot" target="_blank" rel="noopener">@univibeuzbot ↗</a>
+        </div>
+      </article>
+
+      <article class="panel" style="--c: var(--cyan)">
+        <div class="proj-head">
+          <div><p class="label">Built solo · Oct 2026 – now</p><h3>BYTE Academy</h3></div>
+          <a class="proj-kicker" href="https://t.me/BYTE_clubbot" target="_blank" rel="noopener">t.me/BYTE_clubbot ↗</a>
+        </div>
+        <p class="proj-desc">A free study platform for the BYTE club: Telegram bot, web Mini App and admin panel, designed, built and deployed on my own.</p>
+        <div class="stats">
+          <div class="stat" style="--c: var(--cyan)"><b data-count="13">13</b><span>mock exams</span></div>
+          <div class="stat" style="--c: var(--violet)"><b data-count="30">30</b><span>coding courses</span></div>
+          <div class="stat" style="--c: var(--amber)"><b data-count="100" data-suffix="+">100+</b><span>lessons with quizzes</span></div>
+          <div class="stat" style="--c: var(--green)"><b data-count="20" data-prefix="~" data-suffix="k">~20k</b><span>lines of code</span></div>
+        </div>
+        <ul>
+          <li>Mock exams in official formats: IELTS, adaptive Digital SAT, CEFR, DTM, and entrance tests for NewUU, Inha, WIUT, TTPU, Webster and MDIS.</li>
+          <li>Secure sign-in: Telegram data verified with HMAC-SHA256, salted scrypt password hashing, rate limits on login and password reset.</li>
+          <li>AI tutor on Google Gemini, XP and leaderboards, study groups and clubs, coding practice that runs in the browser.</li>
+          <li>Runs 24/7 on Oracle Cloud Linux with automatic restarts and daily backups kept 14 days. English, Russian and Uzbek.</li>
+        </ul>
+        <ul class="tags"><li>Python</li><li>JavaScript</li><li>SQL</li><li>aiohttp</li><li>Gemini API</li><li>Linux</li></ul>
+      </article>
+    </div>
+  </section>
+
+  <section id="skills" aria-labelledby="h-skills">
+    <div class="sec-head"><span class="sec-num">04</span><h2 id="h-skills">Skills &amp; education</h2><span class="note">click the chips</span></div>
+    <div class="grid3">
+      <div class="panel clickable">
+        <p class="label">Programming</p>
+        <p class="big-skill">Python <span class="accent-text">&amp;</span> C++</p>
+        <ul class="chips"><li class="chip" style="--c: var(--cyan)">python-telegram-bot</li><li class="chip" style="--c: var(--violet)">aiohttp</li><li class="chip" style="--c: var(--amber)">SQL</li><li class="chip" style="--c: var(--pink)">JavaScript</li></ul>
+      </div>
+      <div class="panel clickable">
+        <p class="label">Tools</p>
+        <ul class="chips">
+          <li class="chip">Git &amp; GitHub</li><li class="chip" style="--c: var(--green)">Linux · Ubuntu</li><li class="chip" style="--c: var(--cyan)">SSH &amp; bash</li><li class="chip" style="--c: var(--amber)">Oracle Cloud</li><li class="chip" style="--c: var(--violet)">Render</li><li class="chip">VS Code</li><li class="chip" style="--c: var(--pink)">Arduino IDE</li><li class="chip" style="--c: var(--green)">MS Excel</li>
+        </ul>
+      </div>
+      <div class="panel clickable">
+        <p class="label">Education</p>
+        <p class="big-skill" style="font-size:26px">New Uzbekistan University</p>
+        <p style="margin:0 0 16px;color:var(--muted)">Bachelor's, Cybersecurity Engineering · <span class="when">2026 – 2030</span></p>
+        <p class="label">Languages</p>
+        <dl class="langs">
+          <div><dt>Uzbek <span>native</span></dt><dd><i style="width:100%"></i></dd></div>
+          <div><dt>English <span>IELTS 6.5</span></dt><dd><i style="width:72%"></i></dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" aria-labelledby="h-contact">
+    <div class="sec-head"><span class="sec-num">05</span><h2 id="h-contact">Contact</h2></div>
+    <div class="contact">
+      <div class="panel clickable" style="--c: var(--violet)">
+        <p class="big">Let's build <span class="accent-text">something</span> together.</p>
+        <p>Open to junior Python / backend and security internships in Tashkent. The fastest way to reach me is Telegram.</p>
+        <div class="cta-row" style="margin-top:0">
+          <a class="btn primary" href="https://t.me/aza_raze" target="_blank" rel="noopener">Message @aza_raze →</a>
+          <a class="btn" href="https://github.com/passwordzero" target="_blank" rel="noopener">GitHub</a>
+          <a class="btn" href="Azamxon_Raxmatulloxonov_Resume.pdf" download>Download CV (PDF)</a>
+        </div>
+      </div>
+      <div class="panel">
+        <ul class="rows">
+          <li><span class="k">Email</span><span class="v" id="c-email">o1.raxmatullaxonov.o1@gmail.com</span><button class="copy" type="button" data-copy="c-email">copy</button></li>
+          <li><span class="k">Phone</span><span class="v" id="c-phone">+998 95 388 52 77</span><button class="copy" type="button" data-copy="c-phone">copy</button></li>
+          <li><span class="k">Telegram</span><a class="v" href="https://t.me/aza_raze" target="_blank" rel="noopener">@aza_raze</a><span></span></li>
+          <li><span class="k">GitHub</span><a class="v" href="https://github.com/passwordzero" target="_blank" rel="noopener">passwordzero</a><span></span></li>
+          <li><span class="k">Company</span><a class="v" href="https://univibe.uz/" target="_blank" rel="noopener">univibe.uz</a><span></span></li>
+          <li><span class="k">City</span><span class="v">Tashkent, Uzbekistan</span><span></span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <footer><span>© 2026 A'zamxon Raxmatulloxonov</span><span>Built in Tashkent · UTC+5</span></footer>
+</main>
+
+<button class="to-top" id="toTop" type="button" aria-label="Back to top" hidden>&uarr;</button>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script>
+(function () {
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var palette = ['--blue', '--cyan', '--violet', '--green', '--amber', '--pink'];
+  var toast = document.getElementById('toast'), toastT;
+  function show(msg) { toast.textContent = msg; toast.hidden = false; clearTimeout(toastT); toastT = setTimeout(function () { toast.hidden = true; }, 1600); }
+
+  /* Cursor spotlight on the page and inside each panel */
+  document.addEventListener('pointermove', function (e) {
+    document.body.style.setProperty('--mx', e.clientX + 'px');
+    document.body.style.setProperty('--my', e.clientY + 'px');
+    var p = e.target.closest && e.target.closest('.panel');
+    if (p) { var r = p.getBoundingClientRect(); p.style.setProperty('--x', (e.clientX - r.left) + 'px'); p.style.setProperty('--y', (e.clientY - r.top) + 'px'); }
+  }, { passive: true });
+
+  /* Click = change color (cycles through the palette) */
+  function cycle(el) {
+    var i = (parseInt(el.getAttribute('data-hue') || '-1', 10) + 1) % (palette.length + 1);
+    el.setAttribute('data-hue', i);
+    if (i === palette.length) { el.classList.remove('colored'); el.style.removeProperty('--c'); if (el._orig) el.style.cssText = el._orig; return; }
+    if (el._orig === undefined) el._orig = el.getAttribute('style') || '';
+    el.style.setProperty('--c', 'var(' + palette[i] + ')');
+    el.classList.add('colored');
+    el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop');
+  }
+  document.addEventListener('click', function (e) {
+    if (e.target.closest('a, button')) return;
+    var el = e.target.closest('.chip, .feature, .stat, .panel.clickable');
+    if (el) cycle(el);
+  });
+
+  /* Typed prompt */
+  var typed = document.getElementById('typed');
+  var lines = ['whoami', 'Founder & CEO of UniVibe', 'Cybersecurity engineering student', 'Python backend developer', 'open --to internships'];
+  if (!reduce) {
+    var li = 0, ci = lines[0].length, del = true;
+    setTimeout(function step() {
+      var s = lines[li];
+      if (del) { ci--; if (ci <= 0) { del = false; li = (li + 1) % lines.length; } }
+      else { ci++; if (ci >= lines[li].length) { del = true; typed.textContent = lines[li]; return setTimeout(step, 1600); } }
+      typed.textContent = lines[li].slice(0, Math.max(ci, 0));
+      setTimeout(step, del ? 35 : 70);
+    }, 1400);
+  }
+
+  /* Tashkent clock (UTC+5) */
+  var clock = document.getElementById('clock');
+  function tick() {
+    var d = new Date(Date.now() + 5 * 3600 * 1000);
+    var h = String(d.getUTCHours()).padStart(2, '0'), m = String(d.getUTCMinutes()).padStart(2, '0');
+    clock.innerHTML = 'Tashkent <b>' + h + ':' + m + '</b>';
+  }
+  tick(); setInterval(tick, 20000);
+
+  /* Count-up numbers when they scroll into view (final numbers are already in the page) */
+  if (!reduce && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        io.unobserve(en.target);
+        var el = en.target, end = +el.getAttribute('data-count'), pre = el.getAttribute('data-prefix') || '', suf = el.getAttribute('data-suffix') || '';
+        var t0 = performance.now();
+        (function f(now) {
+          var k = Math.min(1, (now - t0) / 1100), v = Math.round(end * (1 - Math.pow(1 - k, 3)));
+          el.textContent = pre + v + suf;
+          if (k < 1) requestAnimationFrame(f);
+        })(t0);
+      });
+    }, { threshold: .6 });
+    document.querySelectorAll('[data-count]').forEach(function (el) { io.observe(el); });
+  }
+
+  /* Copy buttons */
+  function selectText(el) { var r = document.createRange(); r.selectNodeContents(el); var s = window.getSelection(); s.removeAllRanges(); s.addRange(r); }
+  document.querySelectorAll('.copy').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var el = document.getElementById(btn.getAttribute('data-copy')), text = el.textContent.trim();
+      try { navigator.clipboard.writeText(text).then(function () { show('Copied ' + text); }, function () { selectText(el); show('Selected. Press Ctrl+C to copy'); }); }
+      catch (e) { selectText(el); show('Selected. Press Ctrl+C to copy'); }
+    });
+  });
+
+  /* 3D portrait: tilt with the mouse, idle sway, spin 360° on click */
+  var hero = document.querySelector('.hero'), btn = document.getElementById('portrait'), card = document.getElementById('card3d');
+  var spin = 0, hovering = false, t0 = performance.now();
+  function setTilt(rx, ry, sx, sy) {
+    card.style.setProperty('--rx', rx.toFixed(2) + 'deg'); card.style.setProperty('--ry', ry.toFixed(2) + 'deg');
+    card.style.setProperty('--sx', sx + '%'); card.style.setProperty('--sy', sy + '%');
+  }
+  hero.addEventListener('pointermove', function (e) {
+    if (reduce || e.pointerType === 'touch') return;
+    hovering = true;
+    var r = btn.getBoundingClientRect();
+    var x = Math.max(-1, Math.min(1, (e.clientX - (r.left + r.width / 2)) / (window.innerWidth / 2)));
+    var y = Math.max(-1, Math.min(1, (e.clientY - (r.top + r.height / 2)) / (window.innerHeight / 2)));
+    setTilt(-y * 16, x * 22, Math.round(50 + x * 40), Math.round(35 + y * 40));
+  });
+  hero.addEventListener('pointerleave', function () { hovering = false; });
+  (function idle(now) {
+    if (!hovering && !reduce) { var s = (now - t0) / 1000; setTilt(Math.sin(s * .9) * 5, Math.sin(s * .6) * 12, Math.round(50 + Math.sin(s * .6) * 25), 30); }
+    requestAnimationFrame(idle);
+  })(t0);
+  btn.addEventListener('click', function () {
+    spin += 360; card.classList.add('spinning'); card.style.setProperty('--spin', spin + 'deg');
+    clearTimeout(btn._t); btn._t = setTimeout(function () { card.classList.remove('spinning'); }, 1250);
+  });
+  /* Scroll progress bar, back-to-top button, gentle rise of sections */
+  var prog = document.getElementById('progress'), toTop = document.getElementById('toTop');
+  function onScroll() {
+    var h = document.documentElement, max = h.scrollHeight - h.clientHeight;
+    prog.style.setProperty('--p', max > 0 ? (h.scrollTop / max).toFixed(4) : 0);
+    toTop.hidden = h.scrollTop < 600;
+  }
+  window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  toTop.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); });
+  if (!reduce && 'IntersectionObserver' in window) {
+    var ro = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { en.target.classList.toggle('below', !en.isIntersecting && en.boundingClientRect.top > 0); });
+    }, { threshold: 0, rootMargin: '0px 0px -8% 0px' });
+    document.querySelectorAll('.panel, .feature, .stat').forEach(function (el) { el.classList.add('rise'); ro.observe(el); });
+  }
+})();
+</script>
+
+</body>
+</html>
