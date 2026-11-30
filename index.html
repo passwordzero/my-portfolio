@@ -365,6 +365,72 @@ footer { padding-block: 56px 40px; color: var(--muted); font-family: var(--font-
 /* Sections slide up slightly as they enter (they are fully visible at rest) */
 .rise { transition: transform .7s cubic-bezier(.2,.7,.2,1), border-color .25s, box-shadow .25s, background-color .25s; }
 .rise.below { transform: translateY(24px); }
+
+/* ---------- FX layer ---------- */
+#net { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+
+/* Theme switcher */
+.themes { display: flex; gap: 6px; align-items: center; padding: 4px 6px; border: 1px solid var(--line); border-radius: 999px; }
+.swatch {
+  width: 18px; height: 18px; border-radius: 50%; border: 2px solid transparent; cursor: pointer; padding: 0;
+  background: linear-gradient(135deg, var(--a), var(--b)); transition: transform .2s, border-color .2s;
+}
+.swatch:hover { transform: scale(1.2); }
+.swatch[aria-pressed="true"] { border-color: var(--fg); }
+
+/* Custom cursor (mouse only) */
+.cur-dot, .cur-ring { position: fixed; left: 0; top: 0; pointer-events: none; z-index: 100; border-radius: 50%; opacity: 0; }
+.cur-dot { width: 6px; height: 6px; margin: -3px 0 0 -3px; background: var(--cyan); }
+.cur-ring {
+  width: 38px; height: 38px; margin: -19px 0 0 -19px; border: 1.5px solid color-mix(in srgb, var(--cyan) 70%, transparent);
+  transition: width .25s, height .25s, margin .25s, background-color .25s, border-color .25s;
+}
+.has-cursor .cur-dot, .has-cursor .cur-ring { opacity: 1; }
+.cur-ring.big { width: 64px; height: 64px; margin: -32px 0 0 -32px; background: color-mix(in srgb, var(--cyan) 12%, transparent); border-color: var(--violet); }
+
+/* Decrypt / glitch name */
+.hero h1 .l1 { display: block; }
+.hero h1 .scr { color: var(--cyan); }
+.hero h1:hover .l1 { animation: glitch .45s steps(2) 1; }
+@keyframes glitch {
+  0% { text-shadow: 2px 0 var(--pink), -2px 0 var(--cyan); transform: translateX(0); }
+  25% { text-shadow: -3px 0 var(--pink), 3px 0 var(--cyan); transform: translateX(-2px); }
+  50% { text-shadow: 3px 0 var(--pink), -3px 0 var(--cyan); transform: translateX(2px); }
+  100% { text-shadow: none; transform: none; }
+}
+
+/* 3D tilt for panels */
+.tilt { transform-style: preserve-3d; will-change: transform; }
+.panel.tilt:hover { transform: perspective(900px) rotateX(var(--tx, 0deg)) rotateY(var(--ty, 0deg)) translateY(-3px); }
+
+/* Section headings: big outline number */
+.sec-head { position: relative; }
+.sec-head::before {
+  content: attr(data-n); position: absolute; right: 0; top: -38px; z-index: -1;
+  font-family: var(--font-display); font-weight: 800; font-size: 120px; line-height: 1;
+  color: transparent; -webkit-text-stroke: 1px rgba(130,155,255,.12);
+}
+
+/* Aurora streak under the hero */
+.hero::after {
+  content: ""; position: absolute; left: -10%; right: -10%; bottom: -1px; height: 2px; pointer-events: none;
+  background: linear-gradient(90deg, transparent, var(--cyan), var(--violet), var(--pink), transparent);
+  background-size: 200% 100%; animation: streak 6s linear infinite; opacity: .8;
+}
+@keyframes streak { to { background-position: -200% 0; } }
+
+/* Stats get a little sparkline under the number */
+.stat { position: relative; overflow: hidden; }
+.stat::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px;
+  background: linear-gradient(90deg, var(--c), transparent); transform-origin: 0 50%; transform: scaleX(.35);
+  transition: transform .6s cubic-bezier(.2,.7,.2,1);
+}
+.stat:hover::after, .stat.colored::after { transform: scaleX(1); }
+
+@media (max-width: 980px) { .themes { display: none; } .sec-head::before { font-size: 84px; top: -26px; } }
+@media (hover: none) { .cur-dot, .cur-ring { display: none; } }
+
 /* ---------- Responsive ---------- */
 @media (max-width: 980px) {
   .hero .shell { grid-template-columns: minmax(0, 1fr); gap: 36px; padding-block: 44px 40px; }
@@ -395,6 +461,7 @@ footer { padding-block: 56px 40px; color: var(--muted); font-family: var(--font-
 }
 </style>
 
+<canvas id="net" aria-hidden="true"></canvas>
 </head>
 <body>
 <header class="topbar">
@@ -403,6 +470,7 @@ footer { padding-block: 56px 40px; color: var(--muted); font-family: var(--font-
     <nav class="nav" aria-label="Sections">
       <a href="#about">About</a><a href="#work">Work</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
     </nav>
+    <div class="themes" role="group" aria-label="Color theme"><button class="swatch" type="button" data-theme="cyber" aria-pressed="true" aria-label="Cyber theme" style="--a:#4f7cff;--b:#3fd8f2"></button><button class="swatch" type="button" data-theme="sunset" aria-pressed="false" aria-label="Sunset theme" style="--a:#ff7a45;--b:#ff4f8b"></button><button class="swatch" type="button" data-theme="matrix" aria-pressed="false" aria-label="Matrix theme" style="--a:#22c55e;--b:#5af0a0"></button><button class="swatch" type="button" data-theme="ice" aria-pressed="false" aria-label="Ice theme" style="--a:#60a5fa;--b:#a5f3fc"></button><button class="swatch" type="button" data-theme="royal" aria-pressed="false" aria-label="Royal theme" style="--a:#7c3aed;--b:#f472b6"></button></div>
     <span class="clock" id="clock">Tashkent <b>--:--</b></span>
   </div>
   <div class="progress" id="progress"></div>
@@ -414,7 +482,7 @@ footer { padding-block: 56px 40px; color: var(--muted); font-family: var(--font-
     <div>
       <p class="place">Tashkent, Uzbekistan</p>
       <p class="prompt"><span class="p">aza@univibe:~$</span> <span class="typed" id="typed">whoami</span><span class="caret" aria-hidden="true"></span></p>
-      <h1>A'zamxon <span class="l2">Raxmatulloxonov</span></h1>
+      <h1><span class="l1">A'zamxon</span> <span class="l2">Raxmatulloxonov</span></h1>
       <p class="lede"><b>Founder &amp; CEO of UniVibe.</b> Cybersecurity engineering student at New Uzbekistan University and Python backend developer who ships real products.</p>
       <div class="cta-row">
         <a class="btn primary" href="#contact">Contact me →</a>
@@ -454,7 +522,7 @@ footer { padding-block: 56px 40px; color: var(--muted); font-family: var(--font-
 
 <main class="shell">
   <section id="about" aria-labelledby="h-about">
-    <div class="sec-head"><span class="sec-num">01</span><h2 id="h-about">About me</h2><span class="note">click any card to change its color</span></div>
+    <div class="sec-head" data-n="01"><span class="sec-num">01</span><h2 id="h-about">About me</h2><span class="note">click any card to change its color</span></div>
     <div class="bento">
       <div class="panel clickable about">
         <p class="hi">Hi, I'm <span class="accent-text">Aza.</span></p>
@@ -468,7 +536,7 @@ footer { padding-block: 56px 40px; color: var(--muted); font-family: var(--font-
   </section>
 
   <section id="work" aria-labelledby="h-work">
-    <div class="sec-head"><span class="sec-num">02</span><h2 id="h-work">Experience</h2></div>
+    <div class="sec-head" data-n="02"><span class="sec-num">02</span><h2 id="h-work">Experience</h2></div>
     <div class="timeline">
       <article class="panel clickable tl-item" style="--c: var(--green)">
         <div class="tl-top"><h3 class="accent-text">Founder &amp; CEO <span class="tag-now">NOW</span></h3><span class="when">Present</span></div>
@@ -492,7 +560,7 @@ footer { padding-block: 56px 40px; color: var(--muted); font-family: var(--font-
   </section>
 
   <section id="projects" aria-labelledby="h-proj">
-    <div class="sec-head"><span class="sec-num">03</span><h2 id="h-proj">Projects</h2><span class="note">click the features and numbers</span></div>
+    <div class="sec-head" data-n="03"><span class="sec-num">03</span><h2 id="h-proj">Projects</h2><span class="note">click the features and numbers</span></div>
     <div class="projects">
       <article class="panel" style="--c: var(--violet)">
         <div class="proj-head">
@@ -541,7 +609,7 @@ footer { padding-block: 56px 40px; color: var(--muted); font-family: var(--font-
   </section>
 
   <section id="skills" aria-labelledby="h-skills">
-    <div class="sec-head"><span class="sec-num">04</span><h2 id="h-skills">Skills &amp; education</h2><span class="note">click the chips</span></div>
+    <div class="sec-head" data-n="04"><span class="sec-num">04</span><h2 id="h-skills">Skills &amp; education</h2><span class="note">click the chips</span></div>
     <div class="grid3">
       <div class="panel clickable">
         <p class="label">Programming</p>
@@ -568,7 +636,7 @@ footer { padding-block: 56px 40px; color: var(--muted); font-family: var(--font-
   </section>
 
   <section id="contact" aria-labelledby="h-contact">
-    <div class="sec-head"><span class="sec-num">05</span><h2 id="h-contact">Contact</h2></div>
+    <div class="sec-head" data-n="05"><span class="sec-num">05</span><h2 id="h-contact">Contact</h2></div>
     <div class="contact">
       <div class="panel clickable" style="--c: var(--violet)">
         <p class="big">Let's build <span class="accent-text">something</span> together.</p>
@@ -582,7 +650,6 @@ footer { padding-block: 56px 40px; color: var(--muted); font-family: var(--font-
       <div class="panel">
         <ul class="rows">
           <li><span class="k">Email</span><span class="v" id="c-email">o1.raxmatullaxonov.o1@gmail.com</span><button class="copy" type="button" data-copy="c-email">copy</button></li>
-          <li><span class="k">Phone</span><span class="v" id="c-phone">+998 95 388 52 77</span><button class="copy" type="button" data-copy="c-phone">copy</button></li>
           <li><span class="k">Telegram</span><a class="v" href="https://t.me/aza_raze" target="_blank" rel="noopener">@aza_raze</a><span></span></li>
           <li><span class="k">GitHub</span><a class="v" href="https://github.com/passwordzero" target="_blank" rel="noopener">passwordzero</a><span></span></li>
           <li><span class="k">Company</span><a class="v" href="https://univibe.uz/" target="_blank" rel="noopener">univibe.uz</a><span></span></li>
@@ -718,6 +785,126 @@ footer { padding-block: 56px 40px; color: var(--muted); font-family: var(--font-
       entries.forEach(function (en) { en.target.classList.toggle('below', !en.isIntersecting && en.boundingClientRect.top > 0); });
     }, { threshold: 0, rootMargin: '0px 0px -8% 0px' });
     document.querySelectorAll('.panel, .feature, .stat').forEach(function (el) { el.classList.add('rise'); ro.observe(el); });
+  }
+})();
+
+/* ---------- FX layer ---------- */
+(function () {
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var fine = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  var root = document.documentElement;
+
+  /* Color themes: recolor the whole site */
+  var themes = {
+    cyber:  { blue: '#4f7cff', cyan: '#3fd8f2', violet: '#a07bff', pink: '#ff6fae' },
+    sunset: { blue: '#ff7a45', cyan: '#ffb547', violet: '#ff4f8b', pink: '#ffd36e' },
+    matrix: { blue: '#22c55e', cyan: '#5af0a0', violet: '#14b8a6', pink: '#bef264' },
+    ice:    { blue: '#60a5fa', cyan: '#a5f3fc', violet: '#e0e7ff', pink: '#7dd3fc' },
+    royal:  { blue: '#7c3aed', cyan: '#c084fc', violet: '#f472b6', pink: '#818cf8' }
+  };
+  function applyTheme(name) {
+    var t = themes[name] || themes.cyber;
+    root.style.setProperty('--blue', t.blue); root.style.setProperty('--cyan', t.cyan);
+    root.style.setProperty('--violet', t.violet); root.style.setProperty('--pink', t.pink);
+    document.querySelectorAll('.swatch').forEach(function (s) { s.setAttribute('aria-pressed', s.getAttribute('data-theme') === name ? 'true' : 'false'); });
+    netColor = t.cyan;
+    try { localStorage.setItem('aza-theme', name); } catch (e) {}
+  }
+  var netColor = themes.cyber.cyan;
+  document.querySelectorAll('.swatch').forEach(function (s) {
+    s.addEventListener('click', function () { applyTheme(s.getAttribute('data-theme')); });
+  });
+  try { var saved = localStorage.getItem('aza-theme'); if (saved && themes[saved]) applyTheme(saved); } catch (e) {}
+
+  /* Decrypt effect on the name */
+  function scramble(el, delay) {
+    if (reduce) return;
+    var final = el.textContent, chars = '!<>-_\\/[]{}=+*^?#01ABCDEFXZ';
+    var frame = 0, total = 26;
+    setTimeout(function step() {
+      var out = '';
+      for (var i = 0; i < final.length; i++) {
+        var revealAt = (i / final.length) * total;
+        if (final[i] === ' ' || frame >= revealAt + 6) out += final[i];
+        else out += '<span class="scr">' + chars[Math.floor(Math.random() * chars.length)] + '</span>';
+      }
+      el.innerHTML = out;
+      frame++;
+      if (frame <= total + 6) requestAnimationFrame(function () { setTimeout(step, 28); });
+      else el.textContent = final;
+    }, delay);
+  }
+  var l1 = document.querySelector('.hero h1 .l1'); if (l1) scramble(l1, 250);
+  document.querySelectorAll('.sec-head h2').forEach(function (h) {
+    h.addEventListener('mouseenter', function () { if (!h._busy) { h._busy = true; scramble(h, 0); setTimeout(function () { h._busy = false; }, 1200); } });
+  });
+
+  /* Network background on canvas, reacts to the cursor */
+  var cv = document.getElementById('net');
+  if (cv && cv.getContext && !reduce) {
+    var ctx = cv.getContext('2d'), W, H, dpr = Math.min(window.devicePixelRatio || 1, 2), pts = [], mouse = { x: -999, y: -999 };
+    function size() {
+      W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      var n = Math.round(Math.min(90, (W * H) / 16000)); pts = [];
+      for (var i = 0; i < n; i++) pts.push({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .3, vy: (Math.random() - .5) * .3 });
+    }
+    size(); window.addEventListener('resize', size);
+    window.addEventListener('pointermove', function (e) { mouse.x = e.clientX; mouse.y = e.clientY; }, { passive: true });
+    function hexA(hex, a) { var n = parseInt(hex.slice(1), 16); return 'rgba(' + (n >> 16) + ',' + ((n >> 8) & 255) + ',' + (n & 255) + ',' + a + ')'; }
+    (function draw() {
+      if (!document.hidden) {
+        ctx.clearRect(0, 0, W, H);
+        for (var i = 0; i < pts.length; i++) {
+          var p = pts[i]; p.x += p.vx; p.y += p.vy;
+          if (p.x < 0 || p.x > W) p.vx *= -1; if (p.y < 0 || p.y > H) p.vy *= -1;
+          var dm = Math.hypot(p.x - mouse.x, p.y - mouse.y);
+          if (dm < 160) { p.x += (p.x - mouse.x) / dm * .6; p.y += (p.y - mouse.y) / dm * .6; }
+          for (var j = i + 1; j < pts.length; j++) {
+            var q = pts[j], d = Math.hypot(p.x - q.x, p.y - q.y);
+            if (d < 130) { ctx.strokeStyle = hexA(netColor, (1 - d / 130) * .22); ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.stroke(); }
+          }
+          ctx.fillStyle = hexA(netColor, dm < 160 ? .9 : .45); ctx.beginPath(); ctx.arc(p.x, p.y, dm < 160 ? 2.2 : 1.4, 0, 6.283); ctx.fill();
+        }
+      }
+      requestAnimationFrame(draw);
+    })();
+  }
+
+  /* Custom cursor */
+  if (fine && !reduce) {
+    var dot = document.createElement('div'), ring = document.createElement('div');
+    dot.className = 'cur-dot'; ring.className = 'cur-ring'; document.body.appendChild(dot); document.body.appendChild(ring);
+    var rx = 0, ry = 0, mx = 0, my = 0;
+    window.addEventListener('pointermove', function (e) {
+      if (e.pointerType !== 'mouse') return;
+      document.body.classList.add('has-cursor'); mx = e.clientX; my = e.clientY;
+      dot.style.transform = 'translate(' + mx + 'px,' + my + 'px)';
+      ring.classList.toggle('big', !!e.target.closest('a, button, .clickable, .chip, .feature, .stat, .portrait'));
+    }, { passive: true });
+    document.addEventListener('mouseleave', function () { document.body.classList.remove('has-cursor'); });
+    (function follow() { rx += (mx - rx) * .18; ry += (my - ry) * .18; ring.style.transform = 'translate(' + rx + 'px,' + ry + 'px)'; requestAnimationFrame(follow); })();
+  }
+
+  /* Magnetic buttons */
+  if (fine && !reduce) {
+    document.querySelectorAll('.btn').forEach(function (b) {
+      b.addEventListener('pointermove', function (e) {
+        var r = b.getBoundingClientRect(); var x = e.clientX - r.left - r.width / 2, y = e.clientY - r.top - r.height / 2;
+        b.style.transform = 'translate(' + x * .25 + 'px,' + y * .35 + 'px)';
+      });
+      b.addEventListener('pointerleave', function () { b.style.transform = ''; });
+    });
+  }
+
+  /* 3D tilt on panels */
+  if (fine && !reduce) {
+    document.querySelectorAll('.panel').forEach(function (p) {
+      p.classList.add('tilt');
+      p.addEventListener('pointermove', function (e) {
+        var r = p.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+        p.style.setProperty('--ty', (x * 6).toFixed(2) + 'deg'); p.style.setProperty('--tx', (-y * 6).toFixed(2) + 'deg');
+      });
+    });
   }
 })();
 </script>
