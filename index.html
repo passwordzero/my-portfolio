@@ -486,6 +486,53 @@ footer { padding-block: 56px 40px; color: var(--muted); font-family: var(--font-
 .marquee span i { color: var(--cyan); }
 footer { border-top: 1px solid var(--line); margin-top: 72px; }
 
+/* ---------- 3D wireframe hexagon behind the portrait ---------- */
+.portrait-wrap { position: relative; }
+#hex3d { position: absolute; z-index: 0; left: 50%; top: 46%; width: 620px; height: 620px; transform: translate(-50%, -50%); pointer-events: none; max-width: none; }
+.ring { z-index: 1; }
+
+/* ---------- Interactive terminal ---------- */
+.term {
+  --c: var(--cyan);
+  background: #03050b; border: 1px solid var(--line); border-radius: 18px; overflow: hidden;
+  box-shadow: 0 40px 80px -40px color-mix(in srgb, var(--cyan) 45%, transparent), inset 0 1px 0 rgba(255,255,255,.04);
+}
+.term-bar { display: flex; align-items: center; gap: 8px; padding: 12px 16px; border-bottom: 1px solid var(--line); background: rgba(255,255,255,.02); }
+.term-bar i { width: 12px; height: 12px; border-radius: 50%; display: block; }
+.term-bar i:nth-child(1) { background: #ff5f57; } .term-bar i:nth-child(2) { background: #febc2e; } .term-bar i:nth-child(3) { background: #28c840; }
+.term-bar span { margin-left: 10px; font-family: var(--font-mono); font-size: 12.5px; color: var(--muted); }
+.term-bar .secure { margin-left: auto; color: var(--green); }
+.term-body {
+  font-family: var(--font-mono); font-size: 14px; line-height: 1.7; padding: 18px 20px; height: 360px; overflow-y: auto;
+  color: #cfd8f2; cursor: text; overflow-wrap: anywhere;
+}
+.term-body .ln { white-space: pre-wrap; }
+.term-body .pr { color: var(--green); }
+.term-body .cmd { color: var(--fg); }
+.term-body .k { color: var(--cyan); }
+.term-body .v { color: var(--violet); }
+.term-body .err { color: var(--pink); }
+.term-body .ok { color: var(--green); }
+.term-body a { color: var(--cyan); }
+.term-input { display: flex; gap: 8px; align-items: center; }
+.term-input input {
+  flex: 1; min-width: 0; background: transparent; border: 0; outline: 0; color: var(--fg);
+  font: inherit; caret-color: var(--cyan); padding: 0;
+}
+.term-hints { display: flex; flex-wrap: wrap; gap: 8px; padding: 12px 20px 16px; border-top: 1px solid var(--line); }
+.term-hints button {
+  font: 500 12px var(--font-mono); color: var(--muted); background: rgba(255,255,255,.03); cursor: pointer;
+  border: 1px solid var(--line); border-radius: 8px; padding: 5px 10px; transition: color .2s, border-color .2s;
+}
+.term-hints button:hover { color: var(--cyan); border-color: var(--cyan); }
+
+/* Matrix rain easter egg */
+#rain { position: fixed; inset: 0; z-index: 90; pointer-events: none; opacity: 0; transition: opacity .5s; }
+#rain.on { opacity: .85; }
+
+@media (max-width: 980px) { #hex3d { width: 460px; height: 460px; } }
+@media (max-width: 560px) { .term-body { height: 300px; font-size: 13px; padding: 14px; } #hex3d { width: 380px; height: 380px; } }
+
 /* ---------- Responsive ---------- */
 @media (max-width: 980px) {
   .hero .shell { grid-template-columns: minmax(0, 1fr); gap: 36px; padding-block: 44px 40px; }
@@ -523,13 +570,13 @@ footer { border-top: 1px solid var(--line); margin-top: 72px; }
   <div class="shell">
     <a class="logo" href="#top"><span class="logo-mark">AR</span>Aza</a>
     <nav class="nav" aria-label="Sections">
-      <a href="#about">About</a><a href="#work">Work</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
+      <a href="#about">About</a><a href="#work">Work</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#terminal">Terminal</a><a href="#contact">Contact</a>
     </nav>
     <div class="themes" role="group" aria-label="Color theme"><button class="swatch" type="button" data-theme="cyber" aria-pressed="true" aria-label="Cyber theme" style="--a:#4f7cff;--b:#3fd8f2"></button><button class="swatch" type="button" data-theme="sunset" aria-pressed="false" aria-label="Sunset theme" style="--a:#ff7a45;--b:#ff4f8b"></button><button class="swatch" type="button" data-theme="matrix" aria-pressed="false" aria-label="Matrix theme" style="--a:#22c55e;--b:#5af0a0"></button><button class="swatch" type="button" data-theme="ice" aria-pressed="false" aria-label="Ice theme" style="--a:#60a5fa;--b:#a5f3fc"></button><button class="swatch" type="button" data-theme="royal" aria-pressed="false" aria-label="Royal theme" style="--a:#7c3aed;--b:#f472b6"></button><span class="theme-name"></span><button class="play" type="button" aria-label="Pause color changes"></button></div>
     <span class="clock" id="clock">Tashkent <b>--:--</b></span>
     <button class="menu-btn" id="menuBtn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mobileNav">&#9776;</button>
   </div>
-  <nav class="mobile-nav" id="mobileNav" aria-label="Sections" hidden><a href="#about">About</a><a href="#work">Work</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a><div class="themes" role="group" aria-label="Color theme"><button class="swatch" type="button" data-theme="cyber" aria-pressed="true" aria-label="Cyber theme" style="--a:#4f7cff;--b:#3fd8f2"></button><button class="swatch" type="button" data-theme="sunset" aria-pressed="false" aria-label="Sunset theme" style="--a:#ff7a45;--b:#ff4f8b"></button><button class="swatch" type="button" data-theme="matrix" aria-pressed="false" aria-label="Matrix theme" style="--a:#22c55e;--b:#5af0a0"></button><button class="swatch" type="button" data-theme="ice" aria-pressed="false" aria-label="Ice theme" style="--a:#60a5fa;--b:#a5f3fc"></button><button class="swatch" type="button" data-theme="royal" aria-pressed="false" aria-label="Royal theme" style="--a:#7c3aed;--b:#f472b6"></button><span class="theme-name"></span><button class="play" type="button" aria-label="Pause color changes"></button></div></nav>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Sections" hidden><a href="#about">About</a><a href="#work">Work</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#terminal">Terminal</a><a href="#contact">Contact</a><div class="themes" role="group" aria-label="Color theme"><button class="swatch" type="button" data-theme="cyber" aria-pressed="true" aria-label="Cyber theme" style="--a:#4f7cff;--b:#3fd8f2"></button><button class="swatch" type="button" data-theme="sunset" aria-pressed="false" aria-label="Sunset theme" style="--a:#ff7a45;--b:#ff4f8b"></button><button class="swatch" type="button" data-theme="matrix" aria-pressed="false" aria-label="Matrix theme" style="--a:#22c55e;--b:#5af0a0"></button><button class="swatch" type="button" data-theme="ice" aria-pressed="false" aria-label="Ice theme" style="--a:#60a5fa;--b:#a5f3fc"></button><button class="swatch" type="button" data-theme="royal" aria-pressed="false" aria-label="Royal theme" style="--a:#7c3aed;--b:#f472b6"></button><span class="theme-name"></span><button class="play" type="button" aria-label="Pause color changes"></button></div></nav>
   <div class="progress" id="progress"></div>
 </header>
 
@@ -551,6 +598,7 @@ footer { border-top: 1px solid var(--line); margin-top: 72px; }
     </div>
 
     <div class="portrait-wrap">
+      <canvas id="hex3d" aria-hidden="true"></canvas>
       <div class="ring">
         <span class="badge-float one"><b>NewUU</b> · '30</span>
         <span class="badge-float two"><b>Startup</b> founder</span>
@@ -693,8 +741,20 @@ footer { border-top: 1px solid var(--line); margin-top: 72px; }
     </div>
   </section>
 
+  <section id="terminal" aria-labelledby="h-term">
+    <div class="sec-head" data-n="05"><span class="sec-num">05</span><h2 id="h-term">Terminal</h2><span class="note">type a command · try help, univibe, hack</span></div>
+    <div class="term">
+      <div class="term-bar"><i></i><i></i><i></i><span>aza@portfolio: ~</span><span class="secure">● encrypted</span></div>
+      <div class="term-body" id="termBody">
+        <div class="term-input" id="termLine"><span class="pr">aza@portfolio:~$</span><input id="termIn" type="text" autocomplete="off" spellcheck="false" aria-label="Terminal command"></div>
+      </div>
+      <div class="term-hints">
+        <button type="button" data-cmd="help">help</button><button type="button" data-cmd="univibe">univibe</button><button type="button" data-cmd="byte">byte</button><button type="button" data-cmd="experience">experience</button><button type="button" data-cmd="skills">skills</button><button type="button" data-cmd="contact">contact</button><button type="button" data-cmd="theme sunset">theme sunset</button><button type="button" data-cmd="hack">hack</button><button type="button" data-cmd="sudo hire-aza">sudo hire-aza</button><button type="button" data-cmd="clear">clear</button>
+      </div>
+    </div>
+  </section>
   <section id="contact" aria-labelledby="h-contact">
-    <div class="sec-head" data-n="05"><span class="sec-num">05</span><h2 id="h-contact">Contact</h2></div>
+    <div class="sec-head" data-n="06"><span class="sec-num">06</span><h2 id="h-contact">Contact</h2></div>
     <div class="contact">
       <div class="panel clickable" style="--c: var(--violet)">
         <p class="big">Let's build <span class="accent-text">something</span> together.</p>
@@ -721,6 +781,7 @@ footer { border-top: 1px solid var(--line); margin-top: 72px; }
 </main>
 
 <button class="to-top" id="toTop" type="button" aria-label="Back to top" hidden>&uarr;</button>
+<canvas id="rain" aria-hidden="true"></canvas>
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
 <script>
@@ -1011,6 +1072,125 @@ footer { border-top: 1px solid var(--line); margin-top: 72px; }
     mb.addEventListener('click', function () { var open = mn.hidden; mn.hidden = !open; mb.setAttribute('aria-expanded', open ? 'true' : 'false'); mb.textContent = open ? '✕' : '☰'; });
     mn.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { mn.hidden = true; mb.setAttribute('aria-expanded', 'false'); mb.textContent = '☰'; }); });
   }
+})();
+
+/* ---------- 3D hexagon + interactive terminal + matrix easter egg ---------- */
+(function () {
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function accent(name) { return getComputedStyle(document.documentElement).getPropertyValue(name).trim() || '#3fd8f2'; }
+
+  /* Rotating wireframe hexagonal prism (the hexagon from the photo, in 3D) */
+  var hc = document.getElementById('hex3d');
+  if (hc && hc.getContext) {
+    var hx = hc.getContext('2d'), dpr = Math.min(window.devicePixelRatio || 1, 2), S;
+    function hs() { S = hc.clientWidth; hc.width = S * dpr; hc.height = S * dpr; hx.setTransform(dpr, 0, 0, dpr, 0, 0); }
+    hs(); window.addEventListener('resize', hs);
+    var verts = [];
+    for (var k = 0; k < 6; k++) { var a = Math.PI / 3 * k; verts.push([Math.cos(a), -0.45, Math.sin(a)]); verts.push([Math.cos(a), 0.45, Math.sin(a)]); }
+    var ang = 0.6, tiltX = 0.35;
+    function drawHex() {
+      if (!document.hidden) {
+        var R = S * 0.42, c = S / 2, col = accent('--cyan'), col2 = accent('--violet');
+        hx.clearRect(0, 0, S, S);
+        var P = verts.map(function (v) {
+          var x = v[0] * Math.cos(ang) - v[2] * Math.sin(ang), z = v[0] * Math.sin(ang) + v[2] * Math.cos(ang), y = v[1];
+          var y2 = y * Math.cos(tiltX) - z * Math.sin(tiltX), z2 = y * Math.sin(tiltX) + z * Math.cos(tiltX);
+          var f = 2.6 / (2.6 + z2); return [c + x * R * f, c + y2 * R * f, z2];
+        });
+        function line(i, j, color) {
+          var depth = (P[i][2] + P[j][2]) / 2; hx.globalAlpha = 0.18 + (1 - (depth + 1) / 2) * 0.5;
+          hx.strokeStyle = color; hx.lineWidth = 1.4; hx.beginPath(); hx.moveTo(P[i][0], P[i][1]); hx.lineTo(P[j][0], P[j][1]); hx.stroke();
+        }
+        for (var i = 0; i < 6; i++) {
+          var t = i * 2, b = i * 2 + 1, nt = ((i + 1) % 6) * 2, nb = nt + 1;
+          line(t, nt, col); line(b, nb, col2); line(t, b, col);
+        }
+        hx.globalAlpha = 1;
+        for (var q = 0; q < P.length; q++) { hx.fillStyle = q % 2 ? col2 : col; hx.beginPath(); hx.arc(P[q][0], P[q][1], 2.4, 0, 6.283); hx.fill(); }
+        if (!reduce) ang += 0.004;
+      }
+      requestAnimationFrame(drawHex);
+    }
+    requestAnimationFrame(drawHex);
+  }
+
+  /* Matrix rain */
+  var rain = document.getElementById('rain');
+  function matrix(ms) {
+    if (!rain || reduce) return;
+    var rx = rain.getContext('2d'), W = rain.width = innerWidth, H = rain.height = innerHeight, fs = 16, cols = Math.ceil(W / fs), drops = [];
+    for (var i = 0; i < cols; i++) drops[i] = Math.random() * -40;
+    rain.classList.add('on');
+    var end = Date.now() + ms;
+    (function frame() {
+      rx.fillStyle = 'rgba(3,5,11,.12)'; rx.fillRect(0, 0, W, H);
+      rx.fillStyle = accent('--green') || '#45e0a0'; rx.font = fs + 'px JetBrains Mono, monospace';
+      for (var i = 0; i < cols; i++) {
+        rx.fillText(String.fromCharCode(0x30A0 + Math.random() * 96), i * fs, drops[i] * fs);
+        if (drops[i] * fs > H && Math.random() > .975) drops[i] = 0; drops[i]++;
+      }
+      if (Date.now() < end) setTimeout(frame, 40);
+      else { rain.classList.remove('on'); setTimeout(function () { rx.clearRect(0, 0, W, H); }, 600); }
+    })();
+  }
+
+  /* Terminal */
+  var body = document.getElementById('termBody'), input = document.getElementById('termIn'), lineEl = document.getElementById('termLine');
+  if (!body || !input) return;
+  var hist = [], hi = 0;
+  function esc(s) { return s.replace(/[&<>]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]; }); }
+  function out(html) { var d = document.createElement('div'); d.className = 'ln'; d.innerHTML = html; body.insertBefore(d, lineEl); body.scrollTop = body.scrollHeight; }
+  var C = {
+    help: function () {
+      out('<span class="k">Available commands</span>\n' +
+        '  <span class="v">whoami</span>      who is Aza\n  <span class="v">univibe</span>     my startup\n  <span class="v">byte</span>        BYTE Academy\n' +
+        '  <span class="v">experience</span>  where I work\n  <span class="v">skills</span>      what I use\n  <span class="v">education</span>   where I study\n' +
+        '  <span class="v">contact</span>     how to reach me\n  <span class="v">theme</span> NAME  cyber | sunset | matrix | ice | royal\n' +
+        '  <span class="v">hack</span>        ;)\n  <span class="v">sudo hire-aza</span>\n  <span class="v">clear</span>       clean the screen');
+    },
+    whoami: function () { out('A\'zamxon (Aza) Raxmatulloxonov, 18\n<span class="k">Founder & CEO</span> of UniVibe · cybersecurity engineering freshman at New Uzbekistan University · Python backend developer\nBorn in Kasansay, Namangan · based in Tashkent'); },
+    univibe: function () { out('<span class="k">UniVibe</span> — a digital layer for university life\n  ▸ events & QR attendance   ▸ clubs & communities\n  ▸ rewards & coins          ▸ rankings\n  ▸ campus marketplace       ▸ university analytics\n<a href="https://univibe.uz/" target="_blank" rel="noopener">univibe.uz</a> · <a href="https://t.me/univibe" target="_blank" rel="noopener">t.me/univibe</a> · <a href="https://t.me/univibeuzbot" target="_blank" rel="noopener">@univibeuzbot</a>'); },
+    byte: function () { out('<span class="k">BYTE Academy</span> — Telegram bot + Mini App, built solo\n  13 mock exams · 30 coding courses · 100+ lessons · ~20k lines\n  HMAC-SHA256 auth · scrypt hashing · rate limits · Gemini AI tutor\n<a href="https://t.me/BYTE_clubbot" target="_blank" rel="noopener">t.me/BYTE_clubbot</a>'); },
+    experience: function () { out('<span class="ok">●</span> Founder & CEO, UniVibe ............ now\n<span class="k">●</span> IT Operations Intern, iDeal (Uz Combinator) .. Oct 2026 – now\n<span class="v">●</span> Shop Assistant, Mini Market, Namangan .. 2024 – 2026'); },
+    skills: function () { out('lang   : <span class="k">Python, C++</span>, JavaScript, SQL\nbackend: python-telegram-bot, aiohttp\ntools  : Git, Linux (Ubuntu, SSH, bash), Oracle Cloud, Render, VS Code, Arduino\nsecurity: HMAC verification, scrypt, rate limiting, access control'); },
+    education: function () { out('<span class="k">New Uzbekistan University</span>\nBachelor\'s, Cybersecurity Engineering · 2026 – 2030 · class of \'30\nEnglish: IELTS 6.5 · Uzbek: native'); },
+    contact: function () { out('telegram : <a href="https://t.me/aza_raze" target="_blank" rel="noopener">@aza_raze</a>  (fastest)\nemail    : o1.raxmatullaxonov.o1@gmail.com\ngithub   : <a href="https://github.com/passwordzero" target="_blank" rel="noopener">passwordzero</a>\ncompany  : <a href="https://univibe.uz/" target="_blank" rel="noopener">univibe.uz</a>'); },
+    clear: function () { body.querySelectorAll('.ln').forEach(function (n) { n.remove(); }); },
+    hack: function () { out('<span class="ok">Bypassing firewall... access granted.</span> Just kidding — I only hack ethically.'); matrix(3500); },
+    date: function () { out(new Date().toString()); },
+    ls: function () { out('<span class="k">univibe/</span>  <span class="k">byte-academy/</span>  resume.pdf  photo.jpg  secrets.txt'); },
+    'cat secrets.txt': function () { out('<span class="err">Permission denied.</span> Nice try, this is a cybersecurity student\'s site.'); },
+    'sudo hire-aza': function () { out('[sudo] password for recruiter: ********\n<span class="ok">✔ Permission granted.</span> Message <a href="https://t.me/aza_raze" target="_blank" rel="noopener">@aza_raze</a> on Telegram.'); }
+  };
+  C.about = C.whoami; C.projects = function () { C.univibe(); C.byte(); };
+  function run(raw) {
+    var cmd = raw.trim(); out('<span class="pr">aza@portfolio:~$</span> <span class="cmd">' + esc(cmd) + '</span>');
+    if (!cmd) return;
+    hist.push(cmd); hi = hist.length;
+    var low = cmd.toLowerCase();
+    if (low.indexOf('theme') === 0) {
+      var name = low.split(/\s+/)[1], sw = name && document.querySelector('.topbar .swatch[data-theme="' + name + '"]');
+      if (sw) { sw.dispatchEvent(new MouseEvent('click', { bubbles: true })); out('<span class="ok">theme set to ' + esc(name) + '</span> (auto colors keep running — pause with ❚❚)'); }
+      else out('usage: theme cyber | sunset | matrix | ice | royal');
+      return;
+    }
+    if (low.indexOf('echo ') === 0) { out(esc(cmd.slice(5))); return; }
+    if (C[low]) C[low](); else out('<span class="err">command not found:</span> ' + esc(cmd) + ' — type <span class="v">help</span>');
+  }
+  input.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') { run(input.value); input.value = ''; }
+    else if (e.key === 'ArrowUp') { if (hi > 0) { hi--; input.value = hist[hi]; } e.preventDefault(); }
+    else if (e.key === 'ArrowDown') { if (hi < hist.length - 1) { hi++; input.value = hist[hi]; } else { hi = hist.length; input.value = ''; } e.preventDefault(); }
+    else if (e.key === 'Tab') {
+      var m = Object.keys(C).filter(function (k) { return k.indexOf(input.value.toLowerCase()) === 0; });
+      if (m.length === 1) input.value = m[0]; e.preventDefault();
+    }
+  });
+  body.addEventListener('click', function (e) { if (!e.target.closest('a')) input.focus({ preventScroll: true }); });
+  document.querySelectorAll('.term-hints button').forEach(function (b) { b.addEventListener('click', function () { run(b.getAttribute('data-cmd')); }); });
+  /* the terminal opens with something already on screen */
+  out('<span class="ok">Secure session established</span> · TLS 1.3 · Tashkent node\nWelcome to Aza\'s portfolio shell. Type <span class="v">help</span> or tap a command below.');
+  run('whoami');
 })();
 </script>
 
