@@ -533,6 +533,24 @@ footer { border-top: 1px solid var(--line); margin-top: 72px; }
 @media (max-width: 980px) { #hex3d { width: 460px; height: 460px; } }
 @media (max-width: 560px) { .term-body { height: 300px; font-size: 13px; padding: 14px; } #hex3d { width: 380px; height: 380px; } }
 
+/* "My Portfolio" label above the name */
+.folio { margin: 0 0 18px; }
+.folio span {
+  display: inline-flex; align-items: center; gap: 10px; padding: 7px 16px 7px 12px; border-radius: 999px;
+  font-family: var(--font-display); font-weight: 700; font-size: 15px; letter-spacing: .02em;
+  border: 1px solid color-mix(in srgb, var(--cyan) 45%, transparent);
+  background: linear-gradient(90deg, color-mix(in srgb, var(--blue) 22%, transparent), color-mix(in srgb, var(--violet) 18%, transparent));
+}
+.folio span::before {
+  content: ""; width: 14px; height: 14px; background: linear-gradient(135deg, var(--cyan), var(--violet));
+  clip-path: polygon(25% 3%, 75% 3%, 100% 50%, 75% 97%, 25% 97%, 0 50%);
+}
+/* Terminal in the hero */
+.hero-term { grid-column: 1 / -1; margin-top: 8px; position: relative; z-index: 2; }
+.hero-term .term-body { height: 260px; }
+.term-body .who { color: var(--cyan); font-weight: 500; }
+.term-body .bot { color: #dfe6fb; }
+.term-input input::placeholder { color: color-mix(in srgb, var(--muted) 70%, transparent); }
 /* ---------- Responsive ---------- */
 @media (max-width: 980px) {
   .hero .shell { grid-template-columns: minmax(0, 1fr); gap: 36px; padding-block: 44px 40px; }
@@ -568,15 +586,15 @@ footer { border-top: 1px solid var(--line); margin-top: 72px; }
 <body>
 <header class="topbar">
   <div class="shell">
-    <a class="logo" href="#top"><span class="logo-mark">AR</span>Aza</a>
+    <a class="logo" href="#top"><span class="logo-mark">AR</span>My Portfolio</a>
     <nav class="nav" aria-label="Sections">
-      <a href="#about">About</a><a href="#work">Work</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#terminal">Terminal</a><a href="#contact">Contact</a>
+      <a href="#about">About</a><a href="#work">Work</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#ask">Ask me</a><a href="#contact">Contact</a>
     </nav>
     <div class="themes" role="group" aria-label="Color theme"><button class="swatch" type="button" data-theme="cyber" aria-pressed="true" aria-label="Cyber theme" style="--a:#4f7cff;--b:#3fd8f2"></button><button class="swatch" type="button" data-theme="sunset" aria-pressed="false" aria-label="Sunset theme" style="--a:#ff7a45;--b:#ff4f8b"></button><button class="swatch" type="button" data-theme="matrix" aria-pressed="false" aria-label="Matrix theme" style="--a:#22c55e;--b:#5af0a0"></button><button class="swatch" type="button" data-theme="ice" aria-pressed="false" aria-label="Ice theme" style="--a:#60a5fa;--b:#a5f3fc"></button><button class="swatch" type="button" data-theme="royal" aria-pressed="false" aria-label="Royal theme" style="--a:#7c3aed;--b:#f472b6"></button><span class="theme-name"></span><button class="play" type="button" aria-label="Pause color changes"></button></div>
     <span class="clock" id="clock">Tashkent <b>--:--</b></span>
     <button class="menu-btn" id="menuBtn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mobileNav">&#9776;</button>
   </div>
-  <nav class="mobile-nav" id="mobileNav" aria-label="Sections" hidden><a href="#about">About</a><a href="#work">Work</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#terminal">Terminal</a><a href="#contact">Contact</a><div class="themes" role="group" aria-label="Color theme"><button class="swatch" type="button" data-theme="cyber" aria-pressed="true" aria-label="Cyber theme" style="--a:#4f7cff;--b:#3fd8f2"></button><button class="swatch" type="button" data-theme="sunset" aria-pressed="false" aria-label="Sunset theme" style="--a:#ff7a45;--b:#ff4f8b"></button><button class="swatch" type="button" data-theme="matrix" aria-pressed="false" aria-label="Matrix theme" style="--a:#22c55e;--b:#5af0a0"></button><button class="swatch" type="button" data-theme="ice" aria-pressed="false" aria-label="Ice theme" style="--a:#60a5fa;--b:#a5f3fc"></button><button class="swatch" type="button" data-theme="royal" aria-pressed="false" aria-label="Royal theme" style="--a:#7c3aed;--b:#f472b6"></button><span class="theme-name"></span><button class="play" type="button" aria-label="Pause color changes"></button></div></nav>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Sections" hidden><a href="#about">About</a><a href="#work">Work</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#ask">Ask me</a><a href="#contact">Contact</a><div class="themes" role="group" aria-label="Color theme"><button class="swatch" type="button" data-theme="cyber" aria-pressed="true" aria-label="Cyber theme" style="--a:#4f7cff;--b:#3fd8f2"></button><button class="swatch" type="button" data-theme="sunset" aria-pressed="false" aria-label="Sunset theme" style="--a:#ff7a45;--b:#ff4f8b"></button><button class="swatch" type="button" data-theme="matrix" aria-pressed="false" aria-label="Matrix theme" style="--a:#22c55e;--b:#5af0a0"></button><button class="swatch" type="button" data-theme="ice" aria-pressed="false" aria-label="Ice theme" style="--a:#60a5fa;--b:#a5f3fc"></button><button class="swatch" type="button" data-theme="royal" aria-pressed="false" aria-label="Royal theme" style="--a:#7c3aed;--b:#f472b6"></button><span class="theme-name"></span><button class="play" type="button" aria-label="Pause color changes"></button></div></nav>
   <div class="progress" id="progress"></div>
 </header>
 
@@ -584,6 +602,7 @@ footer { border-top: 1px solid var(--line); margin-top: 72px; }
   <div class="orb" aria-hidden="true"></div>
   <div class="shell">
     <div>
+      <p class="folio"><span>My Portfolio</span></p>
       <p class="place">Tashkent, Uzbekistan</p>
       <p class="prompt"><span class="p">aza@univibe:~$</span> <span class="typed" id="typed">whoami</span><span class="caret" aria-hidden="true"></span></p>
       <h1><span class="l1">A'zamxon</span> <span class="l2">Raxmatulloxonov</span></h1>
@@ -616,7 +635,17 @@ footer { border-top: 1px solid var(--line); margin-top: 72px; }
       </div>
       <span class="hint">Move the mouse · click the photo to spin 360°</span>
     </div>
-  </div>
+    <div class="hero-term" id="ask">
+      <div class="term">
+        <div class="term-bar"><i></i><i></i><i></i><span>ask-aza — what do you want to know about A'zamxon?</span><span class="secure">● online</span></div>
+        <div class="term-body" id="termBody">
+          <div class="term-input" id="termLine"><span class="pr">you ›</span><input id="termIn" type="text" autocomplete="off" spellcheck="false" placeholder="Ask a question, e.g. What is UniVibe?" aria-label="Ask a question about A'zamxon"></div>
+        </div>
+        <div class="term-hints">
+          <button type="button">Who is A'zamxon?</button><button type="button">What is UniVibe?</button><button type="button">What has he built?</button><button type="button">Where does he work?</button><button type="button">What are his skills?</button><button type="button">Where does he study?</button><button type="button">Is he open to internships?</button><button type="button">How can I contact him?</button>
+        </div>
+      </div>
+    </div>  </div>
 </div>
 
 <div class="marquee" aria-hidden="true">
@@ -741,20 +770,8 @@ footer { border-top: 1px solid var(--line); margin-top: 72px; }
     </div>
   </section>
 
-  <section id="terminal" aria-labelledby="h-term">
-    <div class="sec-head" data-n="05"><span class="sec-num">05</span><h2 id="h-term">Terminal</h2><span class="note">type a command · try help, univibe, hack</span></div>
-    <div class="term">
-      <div class="term-bar"><i></i><i></i><i></i><span>aza@portfolio: ~</span><span class="secure">● encrypted</span></div>
-      <div class="term-body" id="termBody">
-        <div class="term-input" id="termLine"><span class="pr">aza@portfolio:~$</span><input id="termIn" type="text" autocomplete="off" spellcheck="false" aria-label="Terminal command"></div>
-      </div>
-      <div class="term-hints">
-        <button type="button" data-cmd="help">help</button><button type="button" data-cmd="univibe">univibe</button><button type="button" data-cmd="byte">byte</button><button type="button" data-cmd="experience">experience</button><button type="button" data-cmd="skills">skills</button><button type="button" data-cmd="contact">contact</button><button type="button" data-cmd="theme sunset">theme sunset</button><button type="button" data-cmd="hack">hack</button><button type="button" data-cmd="sudo hire-aza">sudo hire-aza</button><button type="button" data-cmd="clear">clear</button>
-      </div>
-    </div>
-  </section>
-  <section id="contact" aria-labelledby="h-contact">
-    <div class="sec-head" data-n="06"><span class="sec-num">06</span><h2 id="h-contact">Contact</h2></div>
+ <section id="contact" aria-labelledby="h-contact">
+    <div class="sec-head" data-n="05"><span class="sec-num">05</span><h2 id="h-contact">Contact</h2></div>
     <div class="contact">
       <div class="panel clickable" style="--c: var(--violet)">
         <p class="big">Let's build <span class="accent-text">something</span> together.</p>
@@ -1134,63 +1151,86 @@ footer { border-top: 1px solid var(--line); margin-top: 72px; }
     })();
   }
 
-  /* Terminal */
+  /* Terminal: ask anything about A'zamxon */
   var body = document.getElementById('termBody'), input = document.getElementById('termIn'), lineEl = document.getElementById('termLine');
   if (!body || !input) return;
   var hist = [], hi = 0;
   function esc(s) { return s.replace(/[&<>]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]; }); }
-  function out(html) { var d = document.createElement('div'); d.className = 'ln'; d.innerHTML = html; body.insertBefore(d, lineEl); body.scrollTop = body.scrollHeight; }
-  var C = {
-    help: function () {
-      out('<span class="k">Available commands</span>\n' +
-        '  <span class="v">whoami</span>      who is Aza\n  <span class="v">univibe</span>     my startup\n  <span class="v">byte</span>        BYTE Academy\n' +
-        '  <span class="v">experience</span>  where I work\n  <span class="v">skills</span>      what I use\n  <span class="v">education</span>   where I study\n' +
-        '  <span class="v">contact</span>     how to reach me\n  <span class="v">theme</span> NAME  cyber | sunset | matrix | ice | royal\n' +
-        '  <span class="v">hack</span>        ;)\n  <span class="v">sudo hire-aza</span>\n  <span class="v">clear</span>       clean the screen');
-    },
-    whoami: function () { out('A\'zamxon (Aza) Raxmatulloxonov, 18\n<span class="k">Founder & CEO</span> of UniVibe · cybersecurity engineering freshman at New Uzbekistan University · Python backend developer\nBorn in Kasansay, Namangan · based in Tashkent'); },
-    univibe: function () { out('<span class="k">UniVibe</span> — a digital layer for university life\n  ▸ events & QR attendance   ▸ clubs & communities\n  ▸ rewards & coins          ▸ rankings\n  ▸ campus marketplace       ▸ university analytics\n<a href="https://univibe.uz/" target="_blank" rel="noopener">univibe.uz</a> · <a href="https://t.me/univibe" target="_blank" rel="noopener">t.me/univibe</a> · <a href="https://t.me/univibeuzbot" target="_blank" rel="noopener">@univibeuzbot</a>'); },
-    byte: function () { out('<span class="k">BYTE Academy</span> — Telegram bot + Mini App, built solo\n  13 mock exams · 30 coding courses · 100+ lessons · ~20k lines\n  HMAC-SHA256 auth · scrypt hashing · rate limits · Gemini AI tutor\n<a href="https://t.me/BYTE_clubbot" target="_blank" rel="noopener">t.me/BYTE_clubbot</a>'); },
-    experience: function () { out('<span class="ok">●</span> Founder & CEO, UniVibe ............ now\n<span class="k">●</span> IT Operations Intern, iDeal (Uz Combinator) .. Oct 2026 – now\n<span class="v">●</span> Shop Assistant, Mini Market, Namangan .. 2024 – 2026'); },
-    skills: function () { out('lang   : <span class="k">Python, C++</span>, JavaScript, SQL\nbackend: python-telegram-bot, aiohttp\ntools  : Git, Linux (Ubuntu, SSH, bash), Oracle Cloud, Render, VS Code, Arduino\nsecurity: HMAC verification, scrypt, rate limiting, access control'); },
-    education: function () { out('<span class="k">New Uzbekistan University</span>\nBachelor\'s, Cybersecurity Engineering · 2026 – 2030 · class of \'30\nEnglish: IELTS 6.5 · Uzbek: native'); },
-    contact: function () { out('telegram : <a href="https://t.me/aza_raze" target="_blank" rel="noopener">@aza_raze</a>  (fastest)\nemail    : o1.raxmatullaxonov.o1@gmail.com\ngithub   : <a href="https://github.com/passwordzero" target="_blank" rel="noopener">passwordzero</a>\ncompany  : <a href="https://univibe.uz/" target="_blank" rel="noopener">univibe.uz</a>'); },
-    clear: function () { body.querySelectorAll('.ln').forEach(function (n) { n.remove(); }); },
-    hack: function () { out('<span class="ok">Bypassing firewall... access granted.</span> Just kidding — I only hack ethically.'); matrix(3500); },
-    date: function () { out(new Date().toString()); },
-    ls: function () { out('<span class="k">univibe/</span>  <span class="k">byte-academy/</span>  resume.pdf  photo.jpg  secrets.txt'); },
-    'cat secrets.txt': function () { out('<span class="err">Permission denied.</span> Nice try, this is a cybersecurity student\'s site.'); },
-    'sudo hire-aza': function () { out('[sudo] password for recruiter: ********\n<span class="ok">✔ Permission granted.</span> Message <a href="https://t.me/aza_raze" target="_blank" rel="noopener">@aza_raze</a> on Telegram.'); }
+  function out(html, cls) { var d = document.createElement('div'); d.className = 'ln' + (cls ? ' ' + cls : ''); d.innerHTML = html; body.insertBefore(d, lineEl); body.scrollTop = body.scrollHeight; return d; }
+  function bot(html) {
+    var d = out('<span class="who">aza-bot ›</span> ', 'bot');
+    if (reduce) { d.innerHTML += html; body.scrollTop = body.scrollHeight; return; }
+    // type the answer out character by character (tags inserted whole)
+    var parts = html.match(/<[^>]+>|&[a-z]+;|[\s\S]/g) || [], i = 0, span = document.createElement('span'); d.appendChild(span);
+    var acc = '';
+    (function tick() {
+      for (var n = 0; n < 3 && i < parts.length; n++) acc += parts[i++];
+      span.innerHTML = acc; body.scrollTop = body.scrollHeight;
+      if (i < parts.length) setTimeout(tick, 12);
+    })();
+  }
+  var L = function (href, text) { return '<a href="' + href + '" target="_blank" rel="noopener">' + text + '</a>'; };
+  var A = {
+    who: "A'zamxon (Aza) Raxmatulloxonov is 18, born in <span class=\"k\">Kasansay, Namangan</span> and based in Tashkent. He is the <span class=\"k\">Founder & CEO of UniVibe</span>, a cybersecurity engineering freshman at New Uzbekistan University (class of '30) and a Python backend developer.",
+    age: "He is <span class=\"k\">18 years old</span>.",
+    from: "He was born in <span class=\"k\">Kasansay</span>, part of Namangan region, Uzbekistan. Now he lives and studies in Tashkent.",
+    univibe: "<span class=\"k\">UniVibe</span> is his startup, a digital layer for university life: events with QR attendance, clubs and communities, rewards and coins, rankings, a campus marketplace and analytics for universities. " + L('https://univibe.uz/', 'univibe.uz') + ' · ' + L('https://t.me/univibe', 't.me/univibe') + ' · ' + L('https://t.me/univibeuzbot', '@univibeuzbot'),
+    byte: "He built <span class=\"k\">BYTE Academy</span> on his own: a Telegram bot + Mini App with 13 mock exams (IELTS, SAT, CEFR, DTM, university entrance tests), 30 coding courses, 100+ lessons and an AI tutor. About 20,000 lines of code, secured with HMAC-SHA256 and scrypt. " + L('https://t.me/BYTE_clubbot', 't.me/BYTE_clubbot'),
+    built: "Two products so far: <span class=\"k\">UniVibe</span> (his startup, univibe.uz) and <span class=\"k\">BYTE Academy</span> (a study platform with 13 mock exams and 30 coding courses). Ask about either one for details.",
+    work: "Right now he is <span class=\"k\">Founder & CEO of UniVibe</span> and an <span class=\"k\">IT Operations Intern at iDeal (Uz Combinator)</span> since Oct 2026, where he tests and debugs the product. Before that he worked as a shop assistant in Namangan (2024 – 2026).",
+    skills: "Main languages: <span class=\"k\">Python and C++</span>. He also uses JavaScript, SQL, python-telegram-bot, aiohttp, Git, Linux (Ubuntu, SSH, bash), Oracle Cloud and Render. On the security side: HMAC verification, password hashing, rate limiting and access control.",
+    study: "He studies <span class=\"k\">Cybersecurity Engineering at New Uzbekistan University</span> in Tashkent, 2026 – 2030 (class of '30). His English is IELTS 6.5; Uzbek is his native language.",
+    contact: "The fastest way is Telegram: " + L('https://t.me/aza_raze', '@aza_raze') + ". Email: o1.raxmatullaxonov.o1@gmail.com · GitHub: " + L('https://github.com/passwordzero', 'passwordzero'),
+    hire: "Yes, he is <span class=\"ok\">open to internships</span>: junior Python / backend developer or security roles in Tashkent. Message " + L('https://t.me/aza_raze', '@aza_raze') + " on Telegram, or download his CV with the button above.",
+    lang: "Uzbek (native) and English (IELTS 6.5). His apps also run in English, Russian and Uzbek.",
+    hobby: "He spends his free time building things: UniVibe, Telegram bots and study tools for students."
   };
-  C.about = C.whoami; C.projects = function () { C.univibe(); C.byte(); };
-  function run(raw) {
-    var cmd = raw.trim(); out('<span class="pr">aza@portfolio:~$</span> <span class="cmd">' + esc(cmd) + '</span>');
-    if (!cmd) return;
-    hist.push(cmd); hi = hist.length;
-    var low = cmd.toLowerCase();
+  var rules = [
+    [/how old|\bage\b|yosh/, 'age'],
+    [/where.*(from|born)|born|tug|qayerdan|kasansay|namangan/, 'from'],
+    [/univibe|startup|company|ceo|founder/, 'univibe'],
+    [/byte|\bbot\b|mock|exam/, 'byte'],
+    [/built|build|project|product|made|create/, 'built'],
+    [/hire|internship|available|open to|join/, 'hire'],
+    [/work|job|intern|ideal|experience/, 'work'],
+    [/skill|language.*program|program|python|c\+\+|code|tech|stack/, 'skills'],
+    [/stud|universit|newuu|school|educat|o'qi|oqi/, 'study'],
+    [/contact|reach|telegram|email|phone|message|bog'lan|boglan/, 'contact'],
+    [/english|ielts|speak|language|til/, 'lang'],
+    [/hobby|free time|like to do|interest/, 'hobby'],
+    [/who|about|tell me|kim|yourself|aza/, 'who']
+  ];
+  var C = {
+    help: function () { bot('Ask me anything about A\'zamxon in your own words, or tap a question below. Commands also work: <span class="v">clear</span>, <span class="v">theme sunset</span>, <span class="v">hack</span>, <span class="v">sudo hire-aza</span>.'); },
+    clear: function () { body.querySelectorAll('.ln').forEach(function (n) { n.remove(); }); greet(); },
+    hack: function () { bot('<span class="ok">Bypassing firewall... access granted.</span> Just kidding, A\'zamxon only hacks ethically.'); matrix(3500); },
+    'sudo hire-aza': function () { bot('[sudo] password for recruiter: ********  <span class="ok">✔ Permission granted.</span> Message ' + L('https://t.me/aza_raze', '@aza_raze') + ' on Telegram.'); },
+    ls: function () { bot('<span class="k">univibe/</span>  <span class="k">byte-academy/</span>  cv.pdf  secrets.txt'); },
+    'cat secrets.txt': function () { bot('<span class="err">Permission denied.</span> Nice try, this is a cybersecurity student\'s site.'); }
+  };
+  function greet() { out('<span class="ok">● secure session</span> · Tashkent node'); bot('What do you want to know about <span class="k">A\'zamxon</span>? Type a question or tap one below.'); }
+  function ask(raw) {
+    var q = raw.trim(); if (!q) return;
+    out('<span class="pr">you ›</span> <span class="cmd">' + esc(q) + '</span>');
+    hist.push(q); hi = hist.length;
+    var low = q.toLowerCase();
     if (low.indexOf('theme') === 0) {
       var name = low.split(/\s+/)[1], sw = name && document.querySelector('.topbar .swatch[data-theme="' + name + '"]');
-      if (sw) { sw.dispatchEvent(new MouseEvent('click', { bubbles: true })); out('<span class="ok">theme set to ' + esc(name) + '</span> (auto colors keep running — pause with ❚❚)'); }
-      else out('usage: theme cyber | sunset | matrix | ice | royal');
+      if (sw) { sw.dispatchEvent(new MouseEvent('click', { bubbles: true })); bot('<span class="ok">Theme set to ' + esc(name) + '.</span>'); } else bot('Try: theme cyber · sunset · matrix · ice · royal');
       return;
     }
-    if (low.indexOf('echo ') === 0) { out(esc(cmd.slice(5))); return; }
-    if (C[low]) C[low](); else out('<span class="err">command not found:</span> ' + esc(cmd) + ' — type <span class="v">help</span>');
+    if (C[low]) { C[low](); return; }
+    for (var r = 0; r < rules.length; r++) if (rules[r][0].test(low)) { bot(A[rules[r][1]]); return; }
+    bot('I don\'t have an answer for that yet. Try asking about his <span class="v">startup</span>, <span class="v">projects</span>, <span class="v">skills</span>, <span class="v">studies</span> or <span class="v">contact</span>, or message him: ' + L('https://t.me/aza_raze', '@aza_raze'));
   }
   input.addEventListener('keydown', function (e) {
-    if (e.key === 'Enter') { run(input.value); input.value = ''; }
+    if (e.key === 'Enter') { ask(input.value); input.value = ''; }
     else if (e.key === 'ArrowUp') { if (hi > 0) { hi--; input.value = hist[hi]; } e.preventDefault(); }
     else if (e.key === 'ArrowDown') { if (hi < hist.length - 1) { hi++; input.value = hist[hi]; } else { hi = hist.length; input.value = ''; } e.preventDefault(); }
-    else if (e.key === 'Tab') {
-      var m = Object.keys(C).filter(function (k) { return k.indexOf(input.value.toLowerCase()) === 0; });
-      if (m.length === 1) input.value = m[0]; e.preventDefault();
-    }
   });
   body.addEventListener('click', function (e) { if (!e.target.closest('a')) input.focus({ preventScroll: true }); });
-  document.querySelectorAll('.term-hints button').forEach(function (b) { b.addEventListener('click', function () { run(b.getAttribute('data-cmd')); }); });
-  /* the terminal opens with something already on screen */
-  out('<span class="ok">Secure session established</span> · TLS 1.3 · Tashkent node\nWelcome to Aza\'s portfolio shell. Type <span class="v">help</span> or tap a command below.');
-  run('whoami');
+  document.querySelectorAll('.term-hints button').forEach(function (b) { b.addEventListener('click', function () { ask(b.textContent); }); });
+  greet();
 })();
 </script>
 
